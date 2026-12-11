@@ -1,0 +1,96 @@
+:root {
+  --croucher-popover-shadow: 0 0 0 1px rgba(0, 0, 0, .015), 0 4px 24px rgba(0, 0, 0, .085);
+}
+
+/* CDS shared/feedback/toast, including the older JavaScript notification container. */
+.croucher-motion-stack .croucher-motion-toast,
+.croucher-toast-container .croucher-toast:not(.croucher-toast--confirmation) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  height: auto;
+  padding: 16px 12px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--toast-text, #000);
+  background: var(--toast-bg, #fff);
+  box-shadow: var(--croucher-popover-shadow);
+}
+
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__content {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__icon,
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__close {
+  position: relative;
+  inset: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Extend the hit area without shifting the glyph or its neighbouring text. */
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__close::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__icon::before,
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__close::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--toast-glyph) center / contain no-repeat;
+  mask: var(--toast-glyph) center / contain no-repeat;
+}
+
+/* Older standalone notifications supply inline SVGs. The masks supply the CDS artwork. */
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__icon svg,
+.croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__close svg {
+  display: none;
+}
+
+.croucher-toast__icon {
+  --toast-glyph: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Cpath d=%22M17.5007 10C17.5007 5.85786 14.1428 2.5 10.0007 2.5C5.85852 2.5 2.50065 5.85786 2.50065 10C2.50065 14.1421 5.85852 17.5 10.0007 17.5C14.1428 17.5 17.5007 14.1421 17.5007 10ZM19.1673 10C19.1673 15.0626 15.0633 19.1667 10.0007 19.1667C4.93804 19.1667 0.833984 15.0626 0.833984 10C0.833984 4.93739 4.93804 0.833333 10.0007 0.833333C15.0633 0.833333 19.1673 4.93739 19.1673 10Z%22/%3E%3Cpath d=%22M12.7447 6.91081C13.0702 6.58537 13.5977 6.58537 13.9231 6.91081C14.2486 7.23624 14.2486 7.76376 13.9231 8.08919L9.33978 12.6725C9.01434 12.998 8.48683 12.998 8.1614 12.6725L6.07806 10.5892C5.75263 10.2638 5.75263 9.73624 6.07806 9.41081C6.4035 9.08537 6.93101 9.08537 7.25645 9.41081L8.75059 10.9049L12.7447 6.91081Z%22/%3E%3C/svg%3E");
+}
+
+.croucher-toast__icon--error, .croucher-toast__icon--alert {
+  --toast-glyph: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Cpath d=%22M9.99154 1.65509C10.4338 1.65509 10.8684 1.77261 11.2505 1.99526C11.6316 2.21738 11.9473 2.53626 12.1652 2.91974L18.8302 14.5832L18.9076 14.728C19.0765 15.0708 19.1646 15.4487 19.1647 15.8323C19.1648 16.2709 19.0501 16.7024 18.8311 17.0823C18.6119 17.4623 18.296 17.7774 17.9163 17.9971C17.5367 18.2166 17.1058 18.3327 16.6672 18.3332H3.33301V18.3323C2.89497 18.3349 2.46392 18.2233 2.08301 18.0068C1.69983 17.789 1.38062 17.4736 1.15853 17.0929C0.936559 16.7123 0.819341 16.2795 0.818365 15.8388C0.817408 15.3992 0.932732 14.9674 1.15202 14.5864L7.81788 2.91974C8.03587 2.53614 8.35216 2.21741 8.7334 1.99526C9.11542 1.7727 9.54943 1.65512 9.99154 1.65509ZM9.99154 3.32176C9.8443 3.32178 9.69968 3.3608 9.57243 3.43488C9.44507 3.50909 9.33913 3.61587 9.26645 3.74412L9.26563 3.74656L2.59896 15.4132L2.59652 15.4165C2.52306 15.5437 2.48471 15.6887 2.48503 15.8356C2.48542 15.9823 2.52431 16.1263 2.59815 16.2531C2.67218 16.38 2.77885 16.4856 2.90658 16.5582C3.03422 16.6308 3.1789 16.6678 3.32569 16.6665H16.6655C16.8117 16.6663 16.9557 16.6281 17.0822 16.555C17.2087 16.4818 17.3135 16.3764 17.3866 16.2498C17.4596 16.1232 17.4981 15.9794 17.4981 15.8332C17.498 15.6869 17.4597 15.5431 17.3866 15.4165L17.3849 15.4132L10.7183 3.74656L10.7166 3.74412C10.644 3.61594 10.5388 3.50907 10.4115 3.43488C10.2841 3.36066 10.139 3.32176 9.99154 3.32176Z%22/%3E%3Cpath d=%22M9.16602 10.8333V7.50001C9.16602 7.03977 9.53911 6.66667 9.99935 6.66667C10.4596 6.66667 10.8327 7.03977 10.8327 7.50001V10.8333C10.8327 11.2936 10.4596 11.6667 9.99935 11.6667C9.53911 11.6667 9.16602 11.2936 9.16602 10.8333Z%22/%3E%3Cpath d=%22M10.0075 13.3333C10.4677 13.3333 10.8408 13.7064 10.8408 14.1667C10.8408 14.6269 10.4677 15 10.0075 15H9.99935C9.53911 15 9.16602 14.6269 9.16602 14.1667C9.16602 13.7064 9.53911 13.3333 9.99935 13.3333H10.0075Z%22/%3E%3C/svg%3E");
+}
+
+.croucher-toast__close {
+  --toast-glyph: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Cpath d=%22M18.5774 0.244139C18.9028 -0.0812983 19.4304 -0.081298 19.7558 0.244139C20.0812 0.569575 20.0812 1.09709 19.7558 1.42252L1.42246 19.7559C1.09703 20.0813 0.569514 20.0813 0.244078 19.7559C-0.0813591 19.4304 -0.0813593 18.9029 0.244078 18.5775L18.5774 0.244139Z%22/%3E%3Cpath d=%22M0.244078 0.244139C0.569515 -0.0812982 1.09703 -0.0812982 1.42246 0.244139L19.7558 18.5775C20.0812 18.9029 20.0812 19.4304 19.7558 19.7559C19.4304 20.0813 18.9028 20.0813 18.5774 19.7559L0.244078 1.42252C-0.0813592 1.09709 -0.0813592 0.569576 0.244078 0.244139Z%22/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  .croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__icon::before,
+  .croucher-toast:not(.croucher-toast--confirmation) .croucher-toast__close::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
