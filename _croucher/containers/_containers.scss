@@ -88,6 +88,39 @@ $max-width: 878px;
     }
   }
 
+  &--latest-stories {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $gap;
+    width: 100%;
+
+    > * {
+      width: 100%;
+      min-width: 0;
+    }
+
+    // Scale card thumbnails proportionally across 1-, 2-, and 4-column widths
+    .default_card.default_card--small {
+      .img_container {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+
+      .body_container {
+        min-height: 0;
+      }
+    }
+
+    @include sm {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include lg {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   &--summercourse {
     @extend %base-card-container;
 

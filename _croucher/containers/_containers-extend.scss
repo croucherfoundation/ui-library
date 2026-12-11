@@ -20,17 +20,14 @@
 
 %base-card-container {
   display: grid;
-  grid-template-columns: repeat(1, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
+  width: 100%;
   @include sm {
-    grid-template-columns: repeat(2, 1fr);
-    width: 100%;
-    max-width: 768px;
-    margin: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  @include xl {
-    grid-template-columns: repeat(3, 1fr);
-    max-width: unset;
+  @include lg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

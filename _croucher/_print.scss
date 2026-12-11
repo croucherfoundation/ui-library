@@ -55,7 +55,8 @@
     max-width: unset !important;
   }
 
-  .card_container--trustees {
+  .card_container--trustees,
+  .card_container--latest-stories {
     grid-template-columns: repeat(4, 1fr) !important;
     max-width: unset !important;
   }

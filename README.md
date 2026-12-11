@@ -21,8 +21,9 @@ This is the main css library for croucher org websites. It supports the whole st
 
 | No. | Class names              | Places to use                                                     |
 | :-- | :----------------------- | :---------------------------------------------------------------- |
-| 1.  | card_container           | cards column layout container ......\[3:lg,2:md,1:sm] grid layout |
-| 2.  | card_container--trustees | cards column layout container ......\[4:lg,2:md,1:sm] grid layout |
+| 1.  | card_container                 | cards column layout container ......\[3:lg,2:sm,1:base] grid layout                  |
+| 2.  | card_container--trustees       | cards column layout container ......\[4:xl,3:md,2:sm,1:base] grid layout             |
+| 3.  | card_container--latest-stories | homepage Latest stories container ...\[4:lg,2:sm,1:base] direct 2-to-4 grid layout   |
 
 ---
 
