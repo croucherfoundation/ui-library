@@ -1,31 +1,62 @@
 // Generated from links/rules.cjs. Do not edit by hand.
-@mixin croucher-body-link {
+@mixin croucher-body-link($priority: null) {
   & {
-    color: inherit;
-    font-weight: inherit;
+    color: inherit#{$priority};
+    font-weight: inherit#{$priority};
     text-decoration-style: solid;
     text-decoration-color: currentColor;
     text-decoration-thickness: auto;
     text-underline-offset: auto;
     text-underline-position: auto;
     text-decoration-skip-ink: auto;
-    text-decoration-line: underline;
+    text-decoration-line: underline#{$priority};
   }
 
   &:link, &:visited, &:hover, &:active, &:focus-visible {
-    color: inherit;
-    font-weight: inherit;
+    color: inherit#{$priority};
+    font-weight: inherit#{$priority};
   }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      text-decoration-line: none;
+      text-decoration-line: none#{$priority};
     }
   }
 
   &:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
-    text-decoration-line: underline;
+    text-decoration-line: underline#{$priority};
+  }
+}
+
+@mixin croucher-heading-link($priority: null) {
+  & {
+    color: inherit#{$priority};
+    font-weight: inherit#{$priority};
+    text-decoration-style: solid;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: auto;
+    text-decoration-skip-ink: auto;
+    text-decoration-line: none#{$priority};
+  }
+
+  &:link, &:visited, &:hover, &:active, &:focus-visible {
+    color: inherit#{$priority};
+    font-weight: inherit#{$priority};
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-decoration-line: underline#{$priority};
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    text-decoration-line: underline#{$priority};
   }
 }
