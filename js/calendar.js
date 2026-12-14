@@ -122,7 +122,7 @@
       dates.forEach(date => {
         html += '<div class="calendar_all_day_cell">';
         getEventsForDay(date).filter(event => event.all_day).forEach(event => {
-          html += `<a class="calendar_all_day_event" href="${escapeHtml(event.full_url)}">${escapeHtml(event.title)}</a>`;
+          html += `<a class="calendar_all_day_event" ${eventHref(event)}>${escapeHtml(event.title)}</a>`;
         });
         html += '</div>';
       });
@@ -167,9 +167,15 @@
       return `${baseUrl}${separator}${queryString}`;
     };
 
-    const handleEventClick = (event) => {
-      if (event.full_url) {
-        window.location.href = event.full_url;
+    // Use native anchors so keyboard, modified clicks and open-in-new-tab work.
+    // A calendar entry without a destination remains plain text.
+    const eventHref = event => {
+      if (!event.full_url) return '';
+      try {
+        const url = new URL(event.full_url, document.baseURI);
+        return ['https:', 'http:'].includes(url.protocol) ? ` href="${escapeHtml(event.full_url)}"` : '';
+      } catch {
+        return '';
       }
     };
 
@@ -340,11 +346,11 @@
           if (startsBeforeWeek) classes += ' continues_left';
           if (continuesAfterWeek) classes += ' continues_right';
           
-          html += `<div class="${classes}" 
-                        data-event-id="${event.id}"
+          html += `<a${eventHref(event)} class="${classes}"
+                        data-event-id="${escapeHtml(String(event.id))}"
                         style="left: ${leftPercent}%; width: ${widthPercent}%; top: ${topOffset}px; --span: ${span};">`;
-          html += `<span class="month_event_title">${event.title}</span>`;
-          html += `</div>`;
+          html += `<span class="month_event_title">${escapeHtml(event.title)}</span>`;
+          html += `</a>`;
         });
         
         // Show "+N more" indicators for each day with hidden events
@@ -353,11 +359,11 @@
             const leftPercent = (dayIndex / 7) * 100;
             const widthPercent = (1 / 7) * 100;
             const dateStr = formatDate(weekDates[dayIndex], 'yyyy-MM-dd');
-            html += `<div class="more_events" 
+            html += `<button type="button" aria-haspopup="dialog" class="more_events"
                           data-date="${dateStr}"
                           style="left: ${leftPercent}%; width: ${widthPercent}%; top: ${28 + (2 * 26)}px;">
                       +${count} more
-                    </div>`;
+                    </button>`;
           }
         });
         
@@ -368,23 +374,16 @@
       html += `</div></div>`;
       calendarView.innerHTML = html;
 
-      document.querySelectorAll('.month_event').forEach(el => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const eventId = el.dataset.eventId;
-          const event = events.find(ev => String(ev.id) === String(eventId));
-          if (event) handleEventClick(event);
-        });
-      });
-
       // Add click handler for "+N more" elements
-      document.querySelectorAll('.more_events').forEach(el => {
+      calendarView.querySelectorAll('.more_events').forEach(el => {
+        const dayLabel = formatDate(new Date(el.dataset.date + 'T00:00:00'), 'MMMM d, yyyy');
+        el.setAttribute('aria-label', `${el.textContent.trim()} on ${dayLabel}`);
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           const dateStr = el.dataset.date;
           const date = new Date(dateStr + 'T00:00:00');
           const dayEvents = getEventsForDay(date);
-          showDialog(date, dayEvents);
+          showDialog(date, dayEvents, el);
         });
       });
     };
@@ -451,11 +450,11 @@
         if (startsBeforeWeek) classes += ' continues_left';
         if (continuesAfterWeek) classes += ' continues_right';
         
-        html += `<div class="${classes}" 
-                      data-event-id="${event.id}"
+        html += `<a${eventHref(event)} class="${classes}"
+                      data-event-id="${escapeHtml(String(event.id))}"
                       style="left: ${leftPercent}%; width: ${widthPercent}%; top: ${topOffset}px;">`;
-        html += `<span class="week_event_title">${event.title}</span>`;
-        html += `</div>`;
+        html += `<span class="week_event_title">${escapeHtml(event.title)}</span>`;
+        html += `</a>`;
       });
       html += `</div>`;
       
@@ -495,20 +494,20 @@
             const firstSpanning = visibleSpanningForThisDay[0];
             const startHour = firstSpanning.event.start.getHours() + firstSpanning.event.start.getMinutes() / 60;
             const topOffset = startHour * 45 + 28;
-            html += `<div class="week_more_events" 
+            html += `<button type="button" aria-haspopup="dialog" class="week_more_events"
                          style="top: ${topOffset}px; left: 5px;" 
                          data-date="${dateStr}"
                          data-hour="-1">
                       +${hiddenEventsCount} more
-                    </div>`;
+                    </button>`;
           } else {
             // No visible spanning event, position at top
-            html += `<div class="week_more_events" 
+            html += `<button type="button" aria-haspopup="dialog" class="week_more_events"
                          style="top: 5px; left: 5px;" 
                          data-date="${dateStr}"
                          data-hour="-1">
                       +${hiddenEventsCount} more
-                    </div>`;
+                    </button>`;
           }
         }
         
@@ -534,25 +533,25 @@
                 const event = hourEvents[0];
                 const startHour = event.start.getHours() + event.start.getMinutes() / 60;
                 
-                html += `<div class="week_event" style="top: ${startHour * 45}px; width: calc(100% - 4px);" data-event-id="${event.id}">`;
-                html += `<div class="week_event_title">${event.title}</div>`;
-                html += `</div>`;
+                html += `<a${eventHref(event)} class="week_event" style="top: ${startHour * 45}px; width: calc(100% - 4px);" data-event-id="${escapeHtml(String(event.id))}">`;
+                html += `<div class="week_event_title">${escapeHtml(event.title)}</div>`;
+                html += `</a>`;
                 
                 // Show +N button
                 const count = hourEvents.length - 1;
-                html += `<div class="week_more_events" 
+                html += `<button type="button" aria-haspopup="dialog" class="week_more_events"
                              style="top: ${startHour * 45 + 28}px;" 
                              data-date="${formatDate(day, 'yyyy-MM-dd')}"
                              data-hour="${h}">
                           +${count} more
-                        </div>`;
+                        </button>`;
               } else {
                 // Just one event, render normally
                 const event = hourEvents[0];
                 const startHour = event.start.getHours() + event.start.getMinutes() / 60;
-                html += `<div class="week_event" style="top: ${startHour * 45}px" data-event-id="${event.id}">`;
-                html += `<div class="week_event_title">${event.title}</div>`;
-                html += `</div>`;
+                html += `<a${eventHref(event)} class="week_event" style="top: ${startHour * 45}px" data-event-id="${escapeHtml(String(event.id))}">`;
+                html += `<div class="week_event_title">${escapeHtml(event.title)}</div>`;
+                html += `</a>`;
               }
             }
           }
@@ -565,17 +564,10 @@
       html += `</div></div>`;
       calendarView.innerHTML = html;
 
-      // Event handlers for week view events
-      document.querySelectorAll('.week_event_spanning, .week_event').forEach(el => {
-        el.addEventListener('click', () => {
-          const eventId = el.dataset.eventId;
-          const event = events.find(ev => String(ev.id) === String(eventId));
-          if (event) handleEventClick(event);
-        });
-      });
-
       // Event handlers for +N buttons
-      document.querySelectorAll('.week_more_events').forEach(el => {
+      calendarView.querySelectorAll('.week_more_events').forEach(el => {
+        const dayLabel = formatDate(new Date(el.dataset.date + 'T00:00:00'), 'MMMM d, yyyy');
+        el.setAttribute('aria-label', `${el.textContent.trim()} on ${dayLabel}`);
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           const dateStr = el.dataset.date;
@@ -585,7 +577,7 @@
           // If hour is -1, show all events for the day (multi-day + single-day)
           if (hour === -1) {
             const allDayEvents = getEventsForDay(date);
-            showDialog(date, allDayEvents);
+            showDialog(date, allDayEvents, el);
           } else {
             // Filter events for this day and hour
             // We need to fetch all events for this day again to be safe/consistent
@@ -593,7 +585,7 @@
             const hourEvents = dayEvents.filter(event => event.start.getHours() === hour);
             
             // Show dialog with these specific events
-            showDialog(date, hourEvents);
+            showDialog(date, hourEvents, el);
           }
         });
       });
@@ -651,24 +643,24 @@
              const event = hourEvents[0];
              const startHour = event.start.getHours() + event.start.getMinutes() / 60;
              
-             html += `<div class="day_event" style="top: ${startHour * 45}px; width: calc(100% - 4px);" data-event-id="${event.id}">`;
-             html += `<div class="day_event_title">${event.title}</div>`;
-             html += `</div>`;
+             html += `<a${eventHref(event)} class="day_event" style="top: ${startHour * 45}px; width: calc(100% - 4px);" data-event-id="${escapeHtml(String(event.id))}">`;
+             html += `<div class="day_event_title">${escapeHtml(event.title)}</div>`;
+             html += `</a>`;
              
              // Show +N button
              const count = hourEvents.length - 1;
-             html += `<div class="day_more_events" 
+             html += `<button type="button" aria-haspopup="dialog" class="day_more_events"
                           style="top: ${startHour * 45 + 28}px;" 
                           data-date="${formatDate(currentDate, 'yyyy-MM-dd')}"
                           data-hour="${h}">
                        +${count} more
-                     </div>`;
+                     </button>`;
           } else {
              const event = hourEvents[0];
              const startHour = event.start.getHours() + event.start.getMinutes() / 60;
-             html += `<div class="day_event" style="top: ${startHour * 45}px" data-event-id="${event.id}">`;
-             html += `<div class="day_event_title">${event.title}</div>`;
-             html += `</div>`;
+             html += `<a${eventHref(event)} class="day_event" style="top: ${startHour * 45}px" data-event-id="${escapeHtml(String(event.id))}">`;
+             html += `<div class="day_event_title">${escapeHtml(event.title)}</div>`;
+             html += `</a>`;
           }
         }
       }
@@ -678,16 +670,10 @@
       html += `</div></div>`;
       calendarView.innerHTML = html;
 
-      document.querySelectorAll('.day_event').forEach(el => {
-        el.addEventListener('click', () => {
-          const eventId = el.dataset.eventId;
-          const event = events.find(ev => String(ev.id) === String(eventId));
-          if (event) handleEventClick(event);
-        });
-      });
-
       // Event handlers for +N buttons
-      document.querySelectorAll('.day_more_events').forEach(el => {
+      calendarView.querySelectorAll('.day_more_events').forEach(el => {
+        const dayLabel = formatDate(new Date(el.dataset.date + 'T00:00:00'), 'MMMM d, yyyy');
+        el.setAttribute('aria-label', `${el.textContent.trim()} on ${dayLabel}`);
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           const dateStr = el.dataset.date;
@@ -697,7 +683,7 @@
           const dayEventsLocal = getEventsForDay(date);
           const hourEvents = dayEventsLocal.filter(event => event.start.getHours() === hour);
           
-          showDialog(date, hourEvents);
+          showDialog(date, hourEvents, el);
         });
       });
     };
@@ -735,14 +721,14 @@
           const dayEvents = getEventsForDay(date);
           const hasEvents = dayEvents.length > 0;
           
-          html += `<div class="year_day_cell${hasEvents ? ' has_events' : ''}" 
-                        data-date="${formatDate(date, 'yyyy-MM-dd')}"
-                        data-has-events="${hasEvents}">`;
-          html += `${day}`;
           if (hasEvents) {
-            html += `<span class="event_indicator">•</span>`;
+            html += `<button type="button" class="year_day_cell has_events" aria-haspopup="dialog"
+                        aria-label="${formatDate(date, 'MMMM d, yyyy')}"
+                        data-date="${formatDate(date, 'yyyy-MM-dd')}" data-has-events="true">
+                        ${day}<span class="event_indicator" aria-hidden="true">•</span></button>`;
+          } else {
+            html += `<div class="year_day_cell" data-date="${formatDate(date, 'yyyy-MM-dd')}" data-has-events="false">${day}</div>`;
           }
-          html += `</div>`;
         }
 
         html += `</div></div>`;
@@ -751,54 +737,36 @@
       html += `</div></div>`;
       calendarView.innerHTML = html;
 
-      document.querySelectorAll('.year_day_cell.has_events').forEach(el => {
+      calendarView.querySelectorAll('.year_day_cell.has_events').forEach(el => {
         el.addEventListener('click', () => {
           const dateStr = el.dataset.date;
           const date = new Date(dateStr + 'T00:00:00');
           const dayEvents = getEventsForDay(date);
-          showDialog(date, dayEvents);
+          showDialog(date, dayEvents, el);
         });
       });
     };
 
-    const showDialog = (date, dayEvents) => {
+    let dialogTrigger;
+    const showDialog = (date, dayEvents, trigger) => {
+      dialogTrigger = trigger;
       dialogTitle.textContent = formatDate(date, 'MMMM d, yyyy');
-      
-      // Sort events by start time (hour:minute only, ignoring date)
-      const sortedEvents = [...dayEvents].sort((a, b) => {
-        const aMinutes = a.start.getHours() * 60 + a.start.getMinutes();
-        const bMinutes = b.start.getHours() * 60 + b.start.getMinutes();
-        return aMinutes - bMinutes;
-      });
-      
-      let html = '<ul class="event_list">';
-      sortedEvents.forEach(event => {
-        const timeStr = formatDate(event.start, 'h:mm a');
-        
-        html += `<li data-event-id="${event.id}">
-          <div class="event_time">${timeStr}</div>
-          <div class="event_title">${event.title}</div>
-        </li>`;
-      });
-      html += '</ul>';
-      
-      dialogBody.innerHTML = html;
+      const minutes = event => event.start.getHours() * 60 + event.start.getMinutes();
+      dialogBody.innerHTML = [...dayEvents].sort((a, b) => minutes(a) - minutes(b)).map(event =>
+        `<li data-event-id="${escapeHtml(String(event.id))}"><a class="c-heading-card"${eventHref(event)}>
+           <span class="event_time">${formatDate(event.start, 'h:mm a')}</span>
+           <span class="event_title c-heading-link-text">${escapeHtml(event.title)}</span>
+         </a></li>`
+      ).join('');
       dialogOverlay.style.display = 'block';
-
-      dialogBody.querySelectorAll('li').forEach(el => {
-        el.addEventListener('click', () => {
-          const eventId = el.dataset.eventId;
-          const event = events.find(ev => String(ev.id) === String(eventId));
-          if (event) {
-            closeDialog();
-            handleEventClick(event);
-          }
-        });
-      });
+      dialogClose.focus();
     };
 
     const closeDialog = () => {
+      if (!dialogTrigger) return;
       dialogOverlay.style.display = 'none';
+      dialogTrigger.focus();
+      dialogTrigger = null;
     };
 
     const navigate = (action) => {
@@ -1041,7 +1009,15 @@
       }
 
       document.addEventListener('keydown', (e) => {
+        if (!dialogTrigger) return;
         if (e.key === 'Escape') closeDialog();
+        if (e.key !== 'Tab') return;
+        const links = dialogBody.querySelectorAll('a[href]');
+        const last = links[links.length - 1] || dialogClose;
+        if (document.activeElement === (e.shiftKey ? dialogClose : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : dialogClose).focus();
+        }
       });
 
       // Handle browser back/forward navigation
