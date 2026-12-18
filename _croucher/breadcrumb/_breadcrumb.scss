@@ -22,11 +22,6 @@
     padding-inline: 0;
   }
 
-  .part-of{
-    position: relative;
-  }
-
-
   .center {
     width: 100%;
     max-width: 794px;
@@ -70,60 +65,68 @@
     padding-bottom: 44px;
   }
 
+  color: var(--cds-text-subtle-link);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  // On small screens let the phrase wrap naturally with the preceding ancestor.
+  @media (max-width: 639px) {
+    &:has(> :is(.part-of, .breadcrumb-part-of)) {
+      display: block;
+      > :is(a, .part-of, .breadcrumb-part-of) { display: inline; }
+      > :is(a, .part-of, .breadcrumb-part-of):has(+ :is(a, .part-of, .breadcrumb-part-of))::after {
+        position: static;
+        margin-inline: 8px;
+      }
+    }
+  }
+
   a {
-    position: relative;
-    text-decoration: none;
-    display: none;
-    color: #B2B2B2;
+    color: var(--cds-text-subtle-link);
     font-weight: 400;
+    text-decoration: none;
     background: none;
 
-    &:nth-child(2) {
-      display: initial;
-      &::after {
-        content: "";
-      }
-    }
-    &:hover {
-      text-decoration: underline;
-    }
-
-    &.active {
-      color: $black;
-    }
+    &:hover { text-decoration: underline; }
   }
 
-  @include sm {
-    a, .part-of {
-      display: initial;
-      &:nth-child(2) {
-        &::after {
-          content: "|";
-        }
+  // Only trail items own dividers. Nested links, menu entries and action slots do not.
+  &,
+  .center,
+  .left {
+    > :is(a, .part-of, .breadcrumb-part-of, .breadcrumb-ellipsis) {
+      position: relative;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      &:has(+ :is(a, .part-of, .breadcrumb-part-of, .breadcrumb-ellipsis))::after {
+        content: "|";
+        position: absolute;
+        color: var(--cds-icon-subtle-link);
+        font-weight: 400;
+        right: -12px;
+        top: 0;
       }
     }
   }
+}
 
-  a, .part-of {
-    &:last-child {
-      &::after {
-        content: "";
-      }
-    }
+// Keep the relationship label regular. The linked name carries the emphasis.
+.cds-part-of,
+.breadcrumb-container .part-of,
+.breadcrumb-part-of {
+  color: var(--cds-text-subtle-link);
+  font-weight: 400;
 
-    &::after {
-      content: "|";
-      position: absolute;
-      color: #B2B2B2;
-      right: -12px;
-      top: 1px;
-    }
+  a, .cds-part-of-name {
+    color: inherit;
+    font-weight: 600;
   }
 }
 
 .breadcrumb-action-row {
   display: flex;
-  // flex-wrap: wrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   column-gap: 20px;
