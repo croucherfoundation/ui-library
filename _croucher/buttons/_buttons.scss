@@ -228,13 +228,20 @@ a.viewall_btn,
     }
   }
   .btn {
-    color: #B2B2B2;
+    color: var(--cds-text-subtle-link);
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+    --edit-symbol-colour: currentColor;
+    --action-symbol-colour: currentColor;
     font-size: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
     line-height: 1.5;
     cursor: pointer;
+    svg:not([fill]) {
+      fill: currentColor;
+    }
     svg, img {
       width: 18px;
       height: 18px;
@@ -265,7 +272,7 @@ a.viewall_btn,
       margin-top: -3px;
       letter-spacing: 0.2em;
       font-weight: bold;
-      color: #B2B2B2;
+      color: var(--cds-text-subtle-link);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
@@ -282,10 +289,8 @@ a.viewall_btn,
 
       &:before {
         content: '';
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='22' height='22'%3E%3Cpath fill='%23B2B2B2' d='M4 11.375a1.375 1.375 0 1 0 0-2.75 1.375 1.375 0 0 0 0 2.75m6 0a1.375 1.375 0 1 0 0-2.75 1.375 1.375 0 0 0 0 2.75m6 0a1.375 1.375 0 1 0 0-2.75 1.375 1.375 0 0 0 0 2.75'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
+        background-color: currentColor;
+        mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='22' height='22'%3E%3Cpath fill='black' d='M4 11.375a1.375 1.375 0 1 0 0-2.75 1.375 1.375 0 0 0 0 2.75m6 0a1.375 1.375 0 1 0 0-2.75 1.375 1.375 0 0 0 0 2.75m6 0a1.375 1.375 0 1 0 0-2.75 1.375 1.375 0 0 0 0 2.75'/%3E%3C/svg%3E");
         display: inline-block;
         width: 22px;
         height: 22px;
@@ -293,7 +298,7 @@ a.viewall_btn,
 
       &.menu{
         a {
-          color: #B2B2B2
+          color: var(--cds-text-subtle-link)
         }
         &:before {
           display: inline-block; /* Required for transform to work */
@@ -386,7 +391,7 @@ a.viewall_btn,
             left: -4px;
           }
           a:hover {
-            color: #B2B2B2 !important;
+            color: var(--cds-text-subtle-link) !important;
           }
         }
         &.services, &.permissions, &.reviewers {
@@ -454,6 +459,15 @@ a.viewall_btn,
   .standard-btn-group.dropdown-open {
     overflow: visible !important;
     -webkit-overflow-scrolling: auto;
+  }
+
+  // Stack whole commands on narrow screens. Keep compact dropdown triggers inline.
+  .standard-btn-group:not(.inline):not(.mobile-flex-start),
+  .cds-command-group {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px 24px;
+    padding-inline: 16px;
   }
 
   .standard-btn-group::-webkit-scrollbar {
