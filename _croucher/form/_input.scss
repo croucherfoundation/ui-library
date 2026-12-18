@@ -33,6 +33,21 @@
     margin-bottom: 0.25rem;
     border: none;
     outline: none;
+    color: #1a1a1a;
+    -webkit-text-fill-color: #1a1a1a;
+    caret-color: #1a1a1a;
+
+    &::placeholder {
+      color: #6b7280;
+      -webkit-text-fill-color: #6b7280;
+      opacity: 1;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      -webkit-text-fill-color: #1a1a1a;
+    }
 
     &:focus {
       border: none !important;
