@@ -198,7 +198,9 @@
     }
   }
 
-  &:not(.c-heading-card):hover {
+  &:not(.c-heading-card):hover,
+  &.c-colour-card:focus-visible,
+  &:not(.c-heading-card):focus-visible:has(.card_title:not(.no_underline)) {
     color: unset;
 
     .csw_card_body {
@@ -443,5 +445,12 @@
       padding: 15px;
 
     }
+  }
+}
+
+// Existing mixed event grids choose their treatment from the card content.
+@media (forced-colors: none) {
+  a.default_card:not(.c-heading-card):focus-visible:has(.card_title:not(.no_underline)) {
+    outline: none;
   }
 }

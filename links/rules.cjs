@@ -26,10 +26,15 @@ const rules = {
     [`${body}:hover`]: { textDecorationLine: 'none' },
     [`${heading}:hover, ${card}:hover .c-heading-link-text`]: { textDecorationLine: 'underline' },
   },
-  // Focus wins over hover. Outline does not change layout or click targets.
+  // Keep a fallback for a missing title, unsupported selectors and forced colours.
   [`${body}:focus-visible, ${heading}:focus-visible, ${card}:focus-visible`]: {
     outline: '2px solid currentColor',
     outlineOffset: '2px',
+  },
+  '@media (forced-colors: none)': {
+    [`${card}:focus-visible:has(.c-heading-link-text), a.c-colour-card:focus-visible`]: {
+      outline: 'none',
+    },
   },
   [`${body}:focus-visible, ${heading}:focus-visible, ${card}:focus-visible .c-heading-link-text`]: {
     textDecorationLine: 'underline',
