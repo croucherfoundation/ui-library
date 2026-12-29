@@ -8,13 +8,13 @@ Design and implementation approved by David on 10 November 2026. Consumer rollou
 | --- | --- | --- | --- |
 | `c-body-link` on an anchor | Native underline | Underline removed | Underline and outline |
 | `c-heading-link` on a heading's anchor | No underline | Native underline | Underline and outline |
-| `c-heading-card` on an existing card anchor, `c-heading-link-text` on its title | No underline | Only title underlined | Card outlined; title underlined |
+| `c-heading-card` on an existing card anchor, `c-heading-link-text` on its title | No underline | Only title underlined | Only title underlined |
 
 The card adapter represents the heading type, not a third treatment. Keep the existing card anchor, href, rel, target and click area. Do not nest anchors.
 
 Both types inherit surrounding colour and weight in all states. Theme colour belongs to the content container, not the link. Image Awards can retain `--award-text: #757573`; dark mode inherits its readable light text. No red, dimming, border underline or animation is introduced. Native decoration thickness, offset and ink-skipping are used, with no layout changes.
 
-The approved focus outline is 2px current-colour with a 2px offset. Focus remains visible while hovered. Touch devices keep the resting treatment. Visited and active states retain inherited colour and weight. Browser privacy prevents reliable automated inspection of actual visited colours; a manual clicked-link check remains required before rollout.
+Body and standalone heading links retain a 2px outline with a 2px offset. For cards, keyboard focus repeats the hover treatment. Use c-colour-card only on links with an explicit colour change on focus, including Funding and Science Week events. Keep the system focus indicator in forced colours. Focus remains visible while hovered. Touch devices keep the resting treatment. Visited and active states retain inherited colour and weight. Browser privacy prevents reliable automated inspection of actual visited colours; a manual clicked-link check remains required before rollout.
 
 ## Tailwind 3 integration
 

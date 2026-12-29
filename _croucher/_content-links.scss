@@ -48,6 +48,12 @@ a.c-body-link:focus-visible, a.c-heading-link:focus-visible, a.c-heading-card:fo
   outline-offset: 2px;
 }
 
+@media (forced-colors: none) {
+  a.c-heading-card:focus-visible:has(.c-heading-link-text), a.c-colour-card:focus-visible {
+    outline: none;
+  }
+}
+
 a.c-body-link:focus-visible, a.c-heading-link:focus-visible, a.c-heading-card:focus-visible .c-heading-link-text {
   text-decoration-line: underline;
 }
