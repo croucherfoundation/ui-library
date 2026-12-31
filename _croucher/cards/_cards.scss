@@ -230,7 +230,7 @@
           svg {
             filter: brightness(0) invert(1);
             .dark & {
-              filter: brightness(0) invert(var(--card-hover-invert, 0));
+              filter: brightness(0) #{"invert(var(--card-hover-invert, 0))"};
             }
 
             path,
