@@ -603,11 +603,7 @@
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
-    color: #ef3e42;
-
-    &.active {
-      color: $black;
-    }
+    &, &.active { color: #ef3e42; }
 
     &:hover {
       filter: none;
@@ -626,6 +622,7 @@
       transition: opacity 0.3s ease;
     }
 
+    &.active::after,
     &:hover::after,
     &:focus-visible::after {
       opacity: 1;
