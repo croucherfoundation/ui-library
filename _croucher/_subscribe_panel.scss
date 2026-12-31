@@ -1,0 +1,63 @@
+// shared/banner/subscribe-cta. The existing outlined button owns interaction colours.
+.cds-subscribe {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 794px;
+  margin-inline: auto;
+  padding: 25px;
+  gap: 20px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-radius: 5px;
+  background: #f3f3f0;
+  color: black;
+  cursor: pointer;
+
+  &[data-mode='csw'] {
+    background: #1d1d1d;
+    color: white;
+  }
+
+  &[data-mode='dark'] {
+    background: #3a3a3a;
+    color: white;
+  }
+
+  .cds-subscribe__copy {
+    position: relative;
+    align-self: flex-start;
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+    font: 600 18px/24px 'MarrSans', sans-serif;
+
+    > p, > h3 {
+      margin: 0;
+      color: inherit;
+      font: inherit;
+    }
+  }
+
+  .cds-subscribe__action {
+    flex: none;
+    max-width: 100%;
+  }
+
+  @include md {
+    flex-direction: row;
+    min-height: 134px;
+
+    .cds-subscribe__copy {
+      max-width: 430px;
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    .cds-subscribe__action {
+      padding-bottom: 7px;
+    }
+  }
+}
