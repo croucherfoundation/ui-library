@@ -17,24 +17,27 @@
     max-width: 100%;
     align-self: flex-start;
   }
-  &:hover .left-text {
-    color: white;
-  }
-  .subscribe-button {
-    .subscribe-btn {
-      background: $light-gray;
-      &:hover {
-        background-color: $white !important;
+
+  &:where(:not(.subscribe-box--outlined)) {
+    &:hover .left-text {
+      color: white;
+    }
+    .subscribe-button {
+      .subscribe-btn {
+        background: $light-gray;
+        &:hover {
+          background-color: $white !important;
+        }
       }
     }
-  }
-  &:hover .subscribe-button .subscribe-btn {
-    border-color: $croucher-red;
-    color: $croucher-red !important;
-    background-color: $white !important;
-  }
-  &:hover {
-    background-color: $croucher-red;
+    &:hover .subscribe-button .subscribe-btn {
+      border-color: $croucher-red;
+      color: $croucher-red !important;
+      background-color: $white !important;
+    }
+    &:hover {
+      background-color: $croucher-red;
+    }
   }
 }
 
