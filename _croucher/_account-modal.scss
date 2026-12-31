@@ -60,7 +60,7 @@
   right: 2px;
   width: 24px;
   height: 24px;
-  background-color: $croucher-red;
+  background-color: var(--croucher-system-error, #ef3e42);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -71,8 +71,15 @@
   transition: background-color 0.15s ease;
   z-index: 1;
 
-  &:hover {
-    background-color: darken($croucher-red, 10%);
+  &:not(:disabled):is(:hover, :focus-visible) {
+    background-color: white;
+    svg { color: var(--croucher-system-error, #ef3e42); }
+  }
+
+  &:disabled {
+    background-color: var(--cds-brand-foundation-neutral-200, #ccc);
+    cursor: not-allowed;
+    svg { color: var(--cds-brand-foundation-neutral-400, #999); }
   }
 
   svg {
@@ -85,7 +92,7 @@
 
 .input-group .email-err-msg {
   position: relative;
-  color: $croucher-red;
+  color: var(--croucher-system-error, #ef3e42);
   top: -30px;
 }
 

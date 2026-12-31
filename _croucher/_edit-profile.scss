@@ -34,7 +34,7 @@
   right: -6px;
   width: 20px;
   height: 20px;
-  background-color: #ee3a43;
+  background-color: var(--croucher-system-error, #ef3e42);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -44,8 +44,15 @@
   padding: 0;
   border: none;
 
-  &:hover {
-    background-color: darken(#ee3a43, 10%);
+  &:not(:disabled):is(:hover, :focus-visible) {
+    background-color: white;
+    svg { color: var(--croucher-system-error, #ef3e42); }
+  }
+
+  &:disabled {
+    background-color: var(--cds-brand-foundation-neutral-200, #ccc);
+    cursor: not-allowed;
+    svg { color: var(--cds-brand-foundation-neutral-400, #999); }
   }
 
   svg {
