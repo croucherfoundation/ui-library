@@ -597,17 +597,13 @@
 }
 
 @include desktopNav {
-  // cf/link/main-nav – only the Foundation public header opts in.
+  // Shared desktop section links on the Foundation site and in the Data Room.
   .nav_wrapper .nav_container .links_container > ul > li.cf-section-link > a {
     position: relative;
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
-    color: #ef3e42;
-
-    &.active {
-      color: $black;
-    }
+    &, &.active { color: #ef3e42; }
 
     &:hover {
       filter: none;
@@ -626,6 +622,7 @@
       transition: opacity 0.3s ease;
     }
 
+    &.active::after,
     &:hover::after,
     &:focus-visible::after {
       opacity: 1;

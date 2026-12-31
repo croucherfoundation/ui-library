@@ -15,7 +15,11 @@
       text-decoration: none;
       cursor: pointer;
 
-      &:hover {
+      &:hover,
+      &:focus-visible,
+      &.active,
+      &[aria-current="page"],
+      &[aria-current="location"] {
         text-decoration: underline;
       }
     }
