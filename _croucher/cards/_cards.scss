@@ -207,7 +207,7 @@
       background: $csw-public-red;
       .dark & {
         background: var(--card-hover-bg, $csw-magenta);
-        color: $black;
+        color: var(--card-hover-ink, $black);
       }
       color: $white;
       .card_item {
@@ -216,13 +216,13 @@
         .text {
           color: $white;
           .dark & {
-            color: $black;
+            color: var(--card-hover-ink, $black);
           }
 
           * {
             color: $white;
             .dark & {
-              color: $black;
+              color: var(--card-hover-ink, $black);
             }
           }
         }
@@ -230,14 +230,14 @@
           svg {
             filter: brightness(0) invert(1);
             .dark & {
-              filter: brightness(0);
+              filter: brightness(0) invert(var(--card-hover-invert, 0));
             }
 
             path,
             circle {
               fill: $white;
               .dark & {
-                fill: $black;
+                fill: var(--card-hover-ink, $black);
               }
             }
           }
@@ -257,7 +257,7 @@
       &.csw_title {
         color: white;
         .dark & {
-          color: $black;
+          color: var(--card-hover-ink, $black);
           // background-size: 100% 2px; animation underline on dark mode
           background-size: 0% 2px;
         }
