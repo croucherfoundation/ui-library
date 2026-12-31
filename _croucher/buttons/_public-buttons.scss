@@ -51,17 +51,13 @@ button.c-solid-button,
   border: 1px solid var(--button-ink);
 
   &:is(:hover, :focus-visible),
+  .subscribe-box--outlined:hover &,
   .news-subscribe-box:hover & {
     background: var(--button-fill);
     border-color: var(--button-fill);
     color: white;
     text-decoration: none;
   }
-}
-
-// On the red Foundation subscription panel the action stays white on hover.
-.subscribe-box:not(:hover) .subscribe-button button.subscribe-btn[data-outlined]:not(:focus-visible) {
-  background: transparent;
 }
 
 button.c-solid-button,
