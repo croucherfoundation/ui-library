@@ -868,7 +868,7 @@
         border: 1px solid $color-black;
       }
 
-      &.csw {
+      &.csw:not(.c-solid-button) {
         @media (prefers-color-scheme: dark) {
           background-color: $color-black !important;
           color: white !important;
