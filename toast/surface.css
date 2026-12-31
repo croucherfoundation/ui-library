@@ -2,7 +2,7 @@
   /* Independent CDS system colours. */
   --croucher-system-success: #2ab252;
   --croucher-system-warning: #ffae00;
-  --croucher-system-error: #ee3a43;
+  --croucher-system-error: var(--cds-brand-foundation-system-red-default, #ef3e42);
   --croucher-system-information: #2b91c9;
   --croucher-popover-shadow: 0 0 0 1px rgba(0, 0, 0, .015), 0 4px 24px rgba(0, 0, 0, .085);
 }

@@ -116,7 +116,7 @@
     }
 
     &--error {
-      color: #EE3A43;
+      color: var(--croucher-system-error, #ef3e42);
     }
 
     &--alert {
