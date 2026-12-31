@@ -1476,17 +1476,6 @@ border: 2px solid $csw-teal;
   margin-bottom: 20px;
 }
 
-.my-bookings-error__btn {
-  background: $croucher-red !important;
-  border-color: $croucher-red !important;
-  color: $white !important;
-
-  &:hover {
-    background: darken($croucher-red, 10%) !important;
-    border-color: darken($croucher-red, 10%) !important;
-  }
-}
-
 // =====================================================
 // NAVBAR - MY BOOKINGS NAV ITEM
 // =====================================================

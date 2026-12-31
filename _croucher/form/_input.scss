@@ -23,7 +23,7 @@
   }
 
   .croucher_input_invalid {
-    border: 1px solid $croucher-red !important;
+    border: 1px solid var(--croucher-system-error, #ef3e42) !important;
   }
 }
 
@@ -41,11 +41,10 @@
     }
 
     &.has-error {
-      border: 1px solid $croucher-red !important;
+      border: 1px solid var(--croucher-system-error, #ef3e42) !important;
 
       &:focus {
-        border-color: $croucher-red !important;
-        outline: $croucher-red !important;
+        border-color: #333 !important;
       }
     }
 
@@ -85,7 +84,7 @@
 }
 
 .error_message {
-  color: $croucher-red;
+  color: var(--croucher-system-error, #ef3e42);
   font-size: 14px;
   line-height: 1.2;
   display: block;
@@ -109,14 +108,14 @@
 // Error styling for filter-dropdown
 .filter-dropdown.has-error {
   .filter-dropdown__button {
-    border-color: $croucher-red !important;
+    border-color: var(--croucher-system-error, #ef3e42) !important;
   }
 }
 
 // Error styling for searchable-select
 .searchable-select-dropdown.has-error {
   .searchable-select-selected {
-    border-color: $croucher-red !important;
+    border-color: var(--croucher-system-error, #ef3e42) !important;
   }
 }
 
@@ -124,12 +123,12 @@
 .sessions.has-error,
 .study-level.has-error {
   .form-label {
-    color: $croucher-red;
+    color: var(--croucher-system-error, #ef3e42);
   }
 
   .standard-radio {
     .standard-radio-label {
-      color: $croucher-red;
+      color: var(--croucher-system-error, #ef3e42);
     }
   }
 }
