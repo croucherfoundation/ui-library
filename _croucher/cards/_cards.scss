@@ -102,7 +102,7 @@
       &.csw_badge {
         background-color: $csw-teal;
         .dark & {
-          background-color: #F6E36C;
+          background-color: $cds-csw-primrose;
           color: $color-black;
         }
       }
@@ -180,7 +180,7 @@
           height: 39px;
           .dark & {
             path, circle {
-              fill: #F6E36C !important;
+              fill: $cds-csw-primrose !important;
             }
           }
         }
@@ -304,7 +304,7 @@
       }
       
       .story_tag {
-        color: #F6E36C;
+        color: $cds-csw-primrose;
       }
 
       &:not(.c-heading-card):hover {
@@ -320,7 +320,7 @@
           }
         }
         .story_tag {
-           color: #F6E36C;
+           color: $cds-csw-primrose;
         }
       }
     }

@@ -1,18 +1,19 @@
+@import "../../palette/colours";
 // Public controls opt in explicitly. The surface determines the resting ink.
 [data-outlined] {
   --button-ink: #000;
-  --button-fill: #ef3e42;
+  --button-fill: #{$cds-croucher-red-light};
 
   &[data-outlined='dark'] {
     --button-ink: #fff;
-    --button-fill: #ec1616;
+    --button-fill: #{$cds-croucher-red-dark};
   }
   &[data-outlined='csw'] {
     --button-ink: #fff;
-    --button-fill: #e14ca3;
+    --button-fill: #{$cds-csw-magenta};
   }
   &[data-outlined='csw-light'] {
-    --button-fill: #e14ca3;
+    --button-fill: #{$cds-csw-magenta};
   }
 }
 
