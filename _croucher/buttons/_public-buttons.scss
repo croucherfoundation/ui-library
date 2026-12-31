@@ -81,3 +81,24 @@ button.c-solid-button,
     opacity: 0.6;
   }
 }
+
+// CDS shared/button/standard, Outline=White. Retain the site's interaction colour.
+:is(button, a)[data-outlined][data-white-outline] {
+  --button-ink: #fff;
+
+  &:not(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
+    &:is(:hover, :focus-visible),
+    [data-button-banner]:hover & {
+      background: #fff;
+      border-color: #fff;
+      color: var(--button-fill);
+    }
+  }
+
+  &:is(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
+    background: #fff;
+    border: 1px solid $cds-foundation-neutral-200;
+    color: $cds-foundation-neutral-400;
+    cursor: not-allowed;
+  }
+}
