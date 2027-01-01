@@ -5,7 +5,7 @@
   --search-focus: var(--cds-mapped-border-field-focus, black);
   background: var(--cds-mapped-surface-default-2, #f3f3f0);
   color: var(--cds-mapped-text-heading, black);
-  padding-block: 32px 48px;
+  padding-block: 32px 60px;
   font-family: "MarrSans", "Marr Sans", sans-serif;
 
   .cds-search-row {
@@ -17,6 +17,7 @@
       flex: none;
       width: 8px;
       height: 24px;
+      transform: translateY(-2px);
       background: var(--search-accent);
     }
   }
@@ -40,17 +41,17 @@
   }
   form {
     position: relative;
-    margin: 24px 0 0;
+    margin: 32px 0 0;
     color: inherit;
   }
   form input[type=text] {
     display: block;
     box-sizing: border-box;
     width: 100%;
-    height: 40px;
+    height: 48px;
     margin: 0;
     transition: none;
-    padding: 7px 39px 7px 7px;
+    padding: 11px 39px 11px 7px;
     border: 1px solid var(--search-field);
     border-radius: 4px;
     background: var(--search-field);
@@ -78,7 +79,7 @@
   }
   form button {
     position: absolute;
-    inset: 8px 8px auto auto;
+    inset: 12px 8px auto auto;
   }
 }
 .dark .cds-search-panel { --search-focus: var(--cds-mapped-border-field-focus, #808080); }
