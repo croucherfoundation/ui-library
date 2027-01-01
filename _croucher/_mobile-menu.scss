@@ -1,0 +1,147 @@
+// CDS cf/navigation/mobile-menu · 1539:3011. The host owns routes and permissions.
+.cf-mobile-nav .cf-menu-tools { display: none; }
+
+@media (max-width: 1199px) {
+  html:has(.cf-mobile-nav.cf-menu-open) { overflow: hidden; }
+
+  .main_sub_navbar_container nav.nav_wrapper.cf-mobile-nav.cf-menu-open {
+    --menu-paper: #fff;
+    --menu-ink: #000;
+    --menu-rule: #dbdbd8;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1000;
+    height: 100vh;
+    height: 100dvh;
+    padding: 32px 0 0;
+    background: var(--menu-paper);
+    color: var(--menu-ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: none;
+
+    .nav_container {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: 80px auto;
+      row-gap: 48px;
+      width: 100%;
+      max-width: none;
+      padding: 0 32px;
+      box-sizing: border-box;
+      background: var(--menu-paper);
+    }
+
+    .logo_container {
+      width: 40px;
+      height: 78.4px;
+      transform: none;
+      transition: none;
+      a, img { display: block; width: 100%; height: 100%; }
+    }
+
+    .user_menu { display: flex; align-items: center; gap: 20px; }
+    .user_menu .user_avatar_mobile, .close_icon { display: none; }
+    .user_menu button.menu {
+      position: relative;
+      inset: auto;
+      width: 48px;
+      height: 48px;
+      color: var(--menu-ink);
+      svg { display: none; }
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 23px;
+        width: 18px;
+        border-top: 2px solid currentColor;
+        transform: rotate(45deg);
+      }
+      &::after { transform: rotate(-45deg); }
+    }
+
+    .nav_container .links_container {
+      grid-column: 1 / -1;
+      position: static;
+      display: block;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      padding: 0;
+      min-width: 0;
+      background: var(--menu-paper);
+      > ul {
+        margin: 0;
+        padding: 0 0 env(safe-area-inset-bottom, 0px);
+        > li { display: none; }
+        > li.cf-menu-section, > li.compact-utilities, > li.cf-menu-tools {
+          display: flex;
+          position: relative;
+          align-items: center;
+          min-height: 64px;
+          box-sizing: border-box;
+          padding: 0;
+          margin: 0;
+          border: 0;
+          border-top: 1px solid var(--menu-rule);
+        }
+        > li.cf-menu-section > a {
+          position: static;
+          margin: 0;
+          padding: 0;
+          font: 600 18px/24px MarrSans, sans-serif;
+          letter-spacing: normal;
+          color: var(--menu-ink);
+          text-decoration: none;
+          filter: none;
+          border-top: 2px solid transparent;
+          border-bottom: 2px solid transparent;
+          &.active, &[aria-current] { border-bottom-color: currentColor; }
+          &::after { display: none; }
+          &::before { content: ""; position: absolute; inset: 0; width: auto; height: auto; }
+        }
+
+        > li.compact-utilities, > li.cf-menu-tools {
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 0 8px;
+          > a, > button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: auto;
+            height: auto;
+            min-height: 48px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--menu-ink);
+            font: 400 16px/24px MarrSans, sans-serif;
+            letter-spacing: normal;
+            text-decoration: none;
+            cursor: pointer;
+            span { color: inherit; font: inherit; }
+            svg { width: 20px; height: 20px; color: inherit; fill: none; }
+          }
+        }
+      }
+    }
+    .nav_container button:focus-visible, .nav_container a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  html[data-room-appearance="dark"] #droom .main_sub_navbar_container nav.cf-mobile-nav.cf-menu-open,
+  [data-room-appearance="dark"] .main_sub_navbar_container nav.cf-mobile-nav.cf-menu-open,
+  .dark .main_sub_navbar_container nav.cf-mobile-nav.cf-menu-open,
+  [data-theme="dark"] .main_sub_navbar_container nav.cf-mobile-nav.cf-menu-open,
+  [data-color-mode="dark"] .main_sub_navbar_container nav.cf-mobile-nav.cf-menu-open {
+    --menu-paper: #000;
+    --menu-ink: #fff;
+    --menu-rule: #52524f;
+    .logo_container img { filter: brightness(0) invert(1); }
+  }
+}
