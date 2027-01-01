@@ -73,7 +73,7 @@ $max-width: 878px;
         width: calc((100vw - 80px - #{3 * $gap}) / 4);
       }
       @media (min-width: 1298px) {
-        width: (1298px - 80px - 3 * $gap) / 4;
+        width: (1298px - 80px - 3 * $gap) * 0.25;
       }
     }
 
