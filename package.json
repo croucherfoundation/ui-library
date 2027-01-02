@@ -4,6 +4,8 @@
   "private": true,
   "main": "main.scss",
   "scripts": {
+    "build:palette": "node scripts/build-palette.cjs",
+    "check:palette": "node scripts/build-palette.cjs --check",
     "build:links": "node scripts/build-content-links.cjs",
     "check:links": "node scripts/build-content-links.cjs --check"
   }

@@ -1,3 +1,4 @@
+$cds-csw-site: false !default;
 // The host supplies its content grid and resolved appearance.
 .cds-search-panel {
   --search-accent: var(--cds-brand-foundation-system-red-default, #ef3e42);
@@ -31,27 +32,39 @@
     font: 600 28px/36px "MarrSans", "Marr Sans", sans-serif;
     letter-spacing: normal;
   }
-  // Keep the page H1 aligned with the responsive Large display red tag.
-  &[data-page-title] {
-    .cds-search-row {
-      position: relative;
-      padding-left: var(--cds-red-tag-indent);
-      &::before {
-        position: absolute;
-        left: 0;
-        top: var(--cds-red-tag-top);
-        transform: none;
-        bottom: var(--cds-red-tag-bottom);
-        height: auto;
-        width: var(--cds-red-tag-width);
+  @if $cds-csw-site {
+    &[data-page-title] {
+      .cds-search-row { gap: 16px; }
+      .cds-search-row::before { width: 11px; height: 28px; }
+      .cds-search-heading { font-size: 40px; line-height: 1.3; }
+      @media (max-width: 767px) {
+        .cds-search-heading { font-size: 32px; }
       }
     }
-    .cds-search-heading {
-      font-size: var(--cds-red-tag-size);
-      line-height: var(--cds-red-tag-leading);
+  } @else {
+    // Keep the page H1 aligned with the responsive Large display red tag.
+    &[data-page-title] {
+      .cds-search-row {
+        position: relative;
+        padding-left: var(--cds-red-tag-indent);
+        &::before {
+          position: absolute;
+          left: 0;
+          top: var(--cds-red-tag-top);
+          transform: none;
+          bottom: var(--cds-red-tag-bottom);
+          height: auto;
+          width: var(--cds-red-tag-width);
+        }
+      }
+      .cds-search-heading {
+        font-size: var(--cds-red-tag-size);
+        line-height: var(--cds-red-tag-leading);
+      }
+      form { margin-top: var(--cds-red-tag-after); }
     }
-    form { margin-top: var(--cds-red-tag-after); }
   }
+
   form {
     position: relative;
     margin: 32px 0 0;

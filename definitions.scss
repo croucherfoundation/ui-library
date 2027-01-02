@@ -1,8 +1,11 @@
+$cds-csw-site: false !default;
+@import "./palette/colours";
 // CSW
 $csw-public-red: #D7205F;
-$csw-magenta: #E14CA3;
+$csw-magenta: $cds-csw-magenta;
 $csw-dark-public-red: #AC1A4C;
 $csw-teal: #5FC1C7;
+@if $cds-csw-site { $csw-teal: $cds-csw-teal; }
 
 
 // CSC

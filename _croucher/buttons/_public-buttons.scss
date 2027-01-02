@@ -1,78 +1,185 @@
-// Public controls opt in explicitly. The surface determines the resting ink.
-[data-outlined] {
-  --button-ink: #000;
-  --button-fill: #ef3e42;
+$cds-csw-site: false !default;
+@if $cds-csw-site {
+  // Public controls opt in explicitly. The surface determines the resting ink.
+  [data-outlined] {
+    --button-ink: #000;
+    --button-fill: #{$cds-croucher-red-light};
 
-  &[data-outlined='dark'] {
-    --button-ink: #fff;
-    --button-fill: #ec1616;
+    &[data-outlined='dark'] {
+      --button-ink: #fff;
+      --button-fill: #{$cds-croucher-red-dark};
+    }
+    &[data-outlined='csw'] {
+      --button-ink: #fff;
+      --button-fill: #{$cds-csw-magenta};
+    }
+    &[data-outlined='csw-light'] {
+      --button-fill: #{$cds-csw-magenta};
+    }
   }
-  &[data-outlined='csw'] {
-    --button-ink: #fff;
-    --button-fill: #e14ca3;
-  }
-  &[data-outlined='csw-light'] {
-    --button-fill: #e14ca3;
-  }
-}
 
-:is(a, button)[data-outlined],
-.standard-modal-container .buttons button.cancel[data-outlined],
-button.c-solid-button,
-.standard-modal-container .buttons button.c-solid-button {
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: max-content;
-  max-width: 100%;
-  height: 40px;
-  min-height: 40px;
-  padding: 3px 25px 0;
-  font: 600 18px/24px 'MarrSans', sans-serif;
-  border-radius: 30px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: none;
-
-  @media (forced-colors: none) {
-    &:focus-visible { outline: none; }
-  }
-  @media (forced-colors: active) {
-    &:focus-visible { outline: 2px solid Highlight; }
-  }
-}
-
-// Override the legacy modal footer, visited links and panel utilities locally.
-:is(a, button)[data-outlined]:not(.red, .green, .active, .disabled, .unavailable, :disabled, [aria-disabled=true]),
-.standard-modal-container .buttons button.cancel[data-outlined]:not(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
-  background: transparent;
-  color: var(--button-ink);
-  border: 1px solid var(--button-ink);
-
-  &:is(:hover, :focus-visible),
-  .subscribe-box--outlined:hover &,
-  .news-subscribe-box:hover & {
-    background: var(--button-fill);
-    border-color: var(--button-fill);
-    color: white;
+  :is(a, button)[data-outlined],
+  .standard-modal-container .buttons button.cancel[data-outlined],
+  button.c-solid-button,
+  .standard-modal-container .buttons button.c-solid-button {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 3px 25px 0;
+    font: 600 18px/24px 'MarrSans', sans-serif;
+    border-radius: 30px;
+    cursor: pointer;
     text-decoration: none;
-  }
-}
+    transition: none;
 
-button.c-solid-button,
-.standard-modal-container .buttons button.c-solid-button {
-  background: black;
-  color: white;
-  border: 1px solid black;
-
-  &:not(:disabled, [aria-disabled='true']):is(:hover, :focus-visible) {
-    background: white !important;
-    color: black !important;
-    border: 1px solid black !important;
+    @media (forced-colors: none) {
+      &:focus-visible { outline: none; }
+    }
+    @media (forced-colors: active) {
+      &:focus-visible { outline: 2px solid Highlight; }
+    }
   }
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
+
+  // Override the legacy modal footer, visited links and panel utilities locally.
+  :is(a, button)[data-outlined]:not(.red, .green, .active, .disabled, .unavailable, :disabled, [aria-disabled=true]),
+  .standard-modal-container .buttons button.cancel[data-outlined]:not(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
+    background: transparent;
+    color: var(--button-ink);
+    border: 1px solid var(--button-ink);
+
+    &:is(:hover, :focus-visible),
+    .news-subscribe-box:hover & {
+      background: var(--button-fill);
+      border-color: var(--button-fill);
+      color: white;
+      text-decoration: none;
+    }
+  }
+
+  // On the red Foundation subscription panel the action stays white on hover.
+  .subscribe-box:not(:hover) .subscribe-button button.subscribe-btn[data-outlined]:not(:focus-visible) {
+    background: transparent;
+  }
+
+  button.c-solid-button,
+  .standard-modal-container .buttons button.c-solid-button {
+    background: black;
+    color: white;
+    border: 1px solid black;
+
+    &:not(:disabled, [aria-disabled='true']):is(:hover, :focus-visible) {
+      background: white !important;
+      color: black !important;
+      border: 1px solid black !important;
+    }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  // CDS shared/button/standard, Outline=White. Retain the site's interaction colour.
+  :is(button, a)[data-outlined][data-white-outline] {
+    --button-ink: #fff;
+
+    &:not(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
+      &:is(:hover, :focus-visible),
+      [data-button-banner]:hover & {
+        background: #fff;
+        border-color: #fff;
+        color: var(--button-fill);
+      }
+    }
+
+    &:is(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
+      background: #fff;
+      border: 1px solid $cds-foundation-neutral-200;
+      color: $cds-foundation-neutral-400;
+      cursor: not-allowed;
+    }
+  }
+} @else {
+  // Public controls opt in explicitly. The surface determines the resting ink.
+  [data-outlined] {
+    --button-ink: #000;
+    --button-fill: #ef3e42;
+
+    &[data-outlined='dark'] {
+      --button-ink: #fff;
+      --button-fill: #ec1616;
+    }
+    &[data-outlined='csw'] {
+      --button-ink: #fff;
+      --button-fill: #e14ca3;
+    }
+    &[data-outlined='csw-light'] {
+      --button-fill: #e14ca3;
+    }
+  }
+
+  :is(a, button)[data-outlined],
+  .standard-modal-container .buttons button.cancel[data-outlined],
+  button.c-solid-button,
+  .standard-modal-container .buttons button.c-solid-button {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 3px 25px 0;
+    font: 600 18px/24px 'MarrSans', sans-serif;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: none;
+
+    @media (forced-colors: none) {
+      &:focus-visible { outline: none; }
+    }
+    @media (forced-colors: active) {
+      &:focus-visible { outline: 2px solid Highlight; }
+    }
+  }
+
+  // Override the legacy modal footer, visited links and panel utilities locally.
+  :is(a, button)[data-outlined]:not(.red, .green, .active, .disabled, .unavailable, :disabled, [aria-disabled=true]),
+  .standard-modal-container .buttons button.cancel[data-outlined]:not(.disabled, .unavailable, :disabled, [aria-disabled='true']) {
+    background: transparent;
+    color: var(--button-ink);
+    border: 1px solid var(--button-ink);
+
+    &:is(:hover, :focus-visible),
+    .subscribe-box--outlined:hover &,
+    .news-subscribe-box:hover & {
+      background: var(--button-fill);
+      border-color: var(--button-fill);
+      color: white;
+      text-decoration: none;
+    }
+  }
+
+  button.c-solid-button,
+  .standard-modal-container .buttons button.c-solid-button {
+    background: black;
+    color: white;
+    border: 1px solid black;
+
+    &:not(:disabled, [aria-disabled='true']):is(:hover, :focus-visible) {
+      background: white !important;
+      color: black !important;
+      border: 1px solid black !important;
+    }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
   }
 }

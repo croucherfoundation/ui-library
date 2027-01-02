@@ -1,0 +1,170 @@
+{
+  "magenta/light": {
+    "key": "b2b0b9f4f74ebfd3ba18ce67061f58d83d7e52bd",
+    "value": "#E14CA3"
+  },
+  "croucher-red/light": {
+    "key": "9c623c6ca68c9049b01fbecb9f5833fe364edb06",
+    "value": "#EF3E42"
+  },
+  "croucher-red/dark": {
+    "key": "5c213cc66dfd98680e75feac7777b59b74ad4db7",
+    "value": "#EC1616"
+  },
+  "amber/500": {
+    "key": "ec32e700fbffe405726e72cc7fc7cd23a93d835d",
+    "value": "#FFAE00"
+  },
+  "cobalt/500": {
+    "key": "8fa5f20954d2581781aaeeb3c934f3595857d03b",
+    "value": "#2065C5"
+  },
+  "leaf-green/500": {
+    "key": "82c2c63a120da5101cf44e2eb98f1fd2ef0a1fed",
+    "value": "#2AB252"
+  },
+  "terracotta/500": {
+    "key": "10b2f379109f428df66338906551b3f50bb4240b",
+    "value": "#EF652A"
+  },
+  "terracotta/dark": {
+    "key": "9c6418ccc33fcfe2f4877eb778f163981e1dd169",
+    "value": "#D55220"
+  },
+  "violet/500": {
+    "key": "903615ba7bbe8d752fc69f0f73ebf28c0ac157cd",
+    "value": "#7E0091"
+  },
+  "teal/500": {
+    "key": "1c3818e801b3cff8e01844930eb8370e11e78979",
+    "value": "#5FC1C7"
+  },
+  "teal/dark": {
+    "key": "eef9c0ba7de12bac5f8ae68b1e9c2238d8dc074e",
+    "value": "#25ADB4"
+  },
+  "chartreuse/500": {
+    "key": "d0541782303b8109d3b6d2f5d2146adf87416adf",
+    "value": "#D0DF00"
+  },
+  "chartreuse/dark": {
+    "key": "2f4558078fdb53d46a82fc62587373105ec16dc2",
+    "value": "#CCF000"
+  },
+  "csw-magenta/500": {
+    "key": "01f020f6612fddb22bd47aff40520ac1e5a62f6f",
+    "value": "#E14CA3"
+  },
+  "magenta/dark": {
+    "key": "00b7ef1ed93aa246c3daf862553ec7d52cf6cfa9",
+    "value": "#C51D63"
+  },
+  "primrose/500": {
+    "key": "cefd58399534010be7fa9f0e6696bfff87c3c199",
+    "value": "#F6E36C"
+  },
+  "primrose/dark": {
+    "key": "d2158ef3870c620c544d95ac5d4427b6d106833e",
+    "value": "#F2D329"
+  },
+  "periwinkle/500": {
+    "key": "d77e66706390f47230566ce7b959f96ff0c847dc",
+    "value": "#7AAEE5"
+  },
+  "foundation/neutral/100": {
+    "key": "54b4b8a17213ab03cdadb1e09ce26e32d160d75f",
+    "value": "#F2F2F2"
+  },
+  "foundation/neutral/200": {
+    "key": "9ec0101b138e22d53cc5184db52ca4a4fb6bd2a8",
+    "value": "#CCCCCC"
+  },
+  "foundation/neutral/300": {
+    "key": "1ca649b5a6dfd0f25929b227b7bdcc5c2706b5d7",
+    "value": "#B2B2B2"
+  },
+  "foundation/neutral/400": {
+    "key": "3a7279a81f0b9ab2f5e6e439a57fa2348c80332d",
+    "value": "#999999"
+  },
+  "foundation/neutral/500": {
+    "key": "0d85d1d4d91f86129f0eb7eb14364b16197496e4",
+    "value": "#808080"
+  },
+  "foundation/neutral/600": {
+    "key": "cf34758c12f7d197f60ba5a68f7a8ed9c909a54b",
+    "value": "#666666"
+  },
+  "foundation/neutral/700": {
+    "key": "d325b7aa724dbe9816b366621833b4884212796d",
+    "value": "#4D4D4D"
+  },
+  "foundation/neutral/800": {
+    "key": "3e0ec7c839cfbafe113795f7d8fd051579d7d1f1",
+    "value": "#333333"
+  },
+  "foundation/neutral/900": {
+    "key": "1ebefb868715e031f756a95e32aed2e76a27537f",
+    "value": "#1A1A1A"
+  },
+  "foundation/neutral/1000": {
+    "key": "e3dae48ee1849c5111a30af020d3ea32292edde1",
+    "value": "#000000"
+  },
+  "foundation/white": {
+    "key": "8b848d11da65dda6624bbcf2475a58fff1108c13",
+    "value": "#FFFFFF"
+  },
+  "foundation/black": {
+    "key": "c5c80acfbafc73321cc1e858256d13c4fe9867b9",
+    "value": "#000000"
+  },
+  "foundation/warm-grey/100": {
+    "key": "6c1071ef9b9173c3d0b21bf92d712de145a3f77a",
+    "value": "#F3F3F0"
+  },
+  "foundation/warm-grey/200": {
+    "key": "0e6b145f9723f880a55b042b58918984f421e7d1",
+    "value": "#DBDBD8"
+  },
+  "foundation/warm-grey/300": {
+    "key": "0d562fd6bdcd017796993bcfa47f366625cece74",
+    "value": "#C2C2C0"
+  },
+  "foundation/warm-grey/400": {
+    "key": "45ae598cb4402d98bae9dfddc6a5224ecd65695a",
+    "value": "#AAAAA8"
+  },
+  "foundation/warm-grey/500": {
+    "key": "fc25df0a11611e26f17c1cfebdae5909ee2646d8",
+    "value": "#929290"
+  },
+  "foundation/warm-grey/600": {
+    "key": "d13d058c793e79981ac55706b8c1b1088d74fa75",
+    "value": "#757573"
+  },
+  "foundation/warm-grey/700": {
+    "key": "1579822dac75248af0d9d3f8eb49a5da32e52b9d",
+    "value": "#585856"
+  },
+  "foundation/warm-grey/800": {
+    "key": "e8b0635f70525eca03b6d65fb1b585241563baff",
+    "value": "#3A3A3A"
+  },
+  "foundation/warm-grey/900": {
+    "key": "9885639acb74ed00076a29e21b86393cfd2590a6",
+    "value": "#1D1D1D"
+  },
+  "foundation/warm-grey/50": {
+    "key": "7eb12f4d6c99d36cc66d20420b518658e6317ff1",
+    "value": "#F9F9F7"
+  },
+  "foundation/neutral/50": {
+    "key": "9e558d242a2bc13247902eb713d573e615c407b1",
+    "value": "#FAFAFA"
+  },
+  "foundation/black-alpha-50": {
+    "key": "4da9f8d261f81b860fbd344bd28cb98d2aa3b06f",
+    "value": "#00000080"
+  }
+}

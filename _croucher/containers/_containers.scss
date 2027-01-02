@@ -1,3 +1,4 @@
+$cds-csw-site: false !default;
 @import "./containers-extend";
 
 $gap: 30px;
@@ -56,24 +57,26 @@ $max-width: 878px;
       grid-template-columns: repeat(4, 1fr);
     }
 
-    // A listing-sized card embedded in a narrower detail/reading column.
-    // Use the public container width, not a fraction of the surrounding column.
-    &.card_container--single {
-      grid-template-columns: minmax(0, 1fr);
-      width: calc(100vw - 32px);
-      max-width: 100%;
+    @if not $cds-csw-site {
+      // A listing-sized card embedded in a narrower detail/reading column.
+      // Use the public container width, not a fraction of the surrounding column.
+      &.card_container--single {
+        grid-template-columns: minmax(0, 1fr);
+        width: calc(100vw - 32px);
+        max-width: 100%;
 
-      @media (min-width: 640px) {
-        width: calc((100vw - 80px - #{$gap}) / 2);
-      }
-      @media (min-width: 768px) {
-        width: calc((100vw - 80px - #{2 * $gap}) / 3);
-      }
-      @media (min-width: 1280px) {
-        width: calc((100vw - 80px - #{3 * $gap}) / 4);
-      }
-      @media (min-width: 1298px) {
-        width: (1298px - 80px - 3 * $gap) * 0.25;
+        @media (min-width: 640px) {
+          width: calc((100vw - 80px - #{$gap}) / 2);
+        }
+        @media (min-width: 768px) {
+          width: calc((100vw - 80px - #{2 * $gap}) / 3);
+        }
+        @media (min-width: 1280px) {
+          width: calc((100vw - 80px - #{3 * $gap}) / 4);
+        }
+        @media (min-width: 1298px) {
+          width: (1298px - 80px - 3 * $gap) * 0.25;
+        }
       }
     }
 
@@ -88,36 +91,38 @@ $max-width: 878px;
     }
   }
 
-  &--latest-stories {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: $gap;
-    width: 100%;
-
-    > * {
+  @if not $cds-csw-site {
+    &--latest-stories {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: $gap;
       width: 100%;
-      min-width: 0;
-    }
 
-    // Scale card thumbnails proportionally across 1-, 2-, and 4-column widths
-    .default_card.default_card--small {
-      .img_container {
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 16 / 9;
+      > * {
+        width: 100%;
+        min-width: 0;
       }
 
-      .body_container {
-        min-height: 0;
+      // Scale card thumbnails proportionally across 1-, 2-, and 4-column widths
+      .default_card.default_card--small {
+        .img_container {
+          height: auto;
+          min-height: 0;
+          aspect-ratio: 16 / 9;
+        }
+
+        .body_container {
+          min-height: 0;
+        }
       }
-    }
 
-    @include sm {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+      @include sm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
 
-    @include lg {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      @include lg {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
   }
 

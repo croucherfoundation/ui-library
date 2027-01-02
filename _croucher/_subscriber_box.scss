@@ -1,3 +1,4 @@
+$cds-csw-site: false !default;
 .subscribe-box {
   display: flex;
   align-items: flex-end;
@@ -18,7 +19,7 @@
     align-self: flex-start;
   }
 
-  &:where(:not(.subscribe-box--outlined)) {
+  @if $cds-csw-site {
     &:hover .left-text {
       color: white;
     }
@@ -38,7 +39,30 @@
     &:hover {
       background-color: $croucher-red;
     }
+  } @else {
+    &:where(:not(.subscribe-box--outlined)) {
+      &:hover .left-text {
+        color: white;
+      }
+      .subscribe-button {
+        .subscribe-btn {
+          background: $light-gray;
+          &:hover {
+            background-color: $white !important;
+          }
+        }
+      }
+      &:hover .subscribe-button .subscribe-btn {
+        border-color: $croucher-red;
+        color: $croucher-red !important;
+        background-color: $white !important;
+      }
+      &:hover {
+        background-color: $croucher-red;
+      }
+    }
   }
+
 }
 
 @include md {

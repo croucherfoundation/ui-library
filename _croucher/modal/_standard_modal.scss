@@ -1,3 +1,4 @@
+$cds-csw-site: false !default;
 :root {
   --foundation-black-alpha-50: rgba(0, 0, 0, 0.5);
   --surface-modal-overlay: var(--foundation-black-alpha-50);
@@ -64,13 +65,15 @@
     min-height: 0;
   }
 
-  // Bodies without a following footer still need the standard bottom inset.
-  // Apply it to the body so nested .container resets cannot remove it.
-  .standard-modal-body:last-child {
-    padding-bottom: 60px;
+  @if not $cds-csw-site {
+    // Bodies without a following footer still need the standard bottom inset.
+    // Apply it to the body so nested .container resets cannot remove it.
+    .standard-modal-body:last-child {
+      padding-bottom: 60px;
 
-    @media (max-width: 800px) {
-      padding-bottom: 40px;
+      @media (max-width: 800px) {
+        padding-bottom: 40px;
+      }
     }
   }
 

@@ -1,3 +1,4 @@
+$cds-csw-site: false !default;
 @media print {
     body {
         background-color: #ffffff !important;
@@ -55,10 +56,17 @@
     max-width: unset !important;
   }
 
-  .card_container--trustees,
-  .card_container--latest-stories {
-    grid-template-columns: repeat(4, 1fr) !important;
-    max-width: unset !important;
+  @if $cds-csw-site {
+    .card_container--trustees {
+      grid-template-columns: repeat(4, 1fr) !important;
+      max-width: unset !important;
+    }
+  } @else {
+    .card_container--trustees,
+    .card_container--latest-stories {
+      grid-template-columns: repeat(4, 1fr) !important;
+      max-width: unset !important;
+    }
   }
 
   .event-listing-newsletter,
