@@ -15,7 +15,7 @@ $coolgrey77: #B2B2B2;
   }
 
   .croucher-wizard-header {
-    background: $croucher-red;
+    background: $cds-site-accent;
     color: $white;
     padding: 24px 32px;
     border-radius: 8px 8px 0 0;
@@ -365,7 +365,7 @@ $coolgrey77: #B2B2B2;
     cursor: pointer;
 
     &:hover {
-      color: $croucher-red;
+      color: $cds-site-accent;
     }
   }
 
@@ -403,7 +403,7 @@ $coolgrey77: #B2B2B2;
     color: $color-black;
 
     &:hover {
-      color: $croucher-red;
+      color: $cds-site-accent;
     }
   }
 

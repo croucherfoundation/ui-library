@@ -1,0 +1,111 @@
+$cds-csw-site: false !default;
+// The host supplies its content grid and resolved appearance.
+.cds-search-panel {
+  --search-accent: var(--cds-brand-foundation-system-red-default, #ef3e42);
+  --search-field: var(--cds-mapped-surface-page, white);
+  --search-focus: var(--cds-mapped-border-field-focus, black);
+  background: var(--cds-mapped-surface-default-2, #f3f3f0);
+  color: var(--cds-mapped-text-heading, black);
+  padding-block: 32px 60px;
+  font-family: "MarrSans", "Marr Sans", sans-serif;
+
+  .cds-search-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    &::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 24px;
+      transform: translateY(-2px);
+      background: var(--search-accent);
+    }
+  }
+  .cds-search-heading {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: 600 28px/36px "MarrSans", "Marr Sans", sans-serif;
+    letter-spacing: normal;
+  }
+  @if $cds-csw-site {
+    &[data-page-title] {
+      .cds-search-row { gap: 16px; }
+      .cds-search-row::before { width: 11px; height: 28px; }
+      .cds-search-heading { font-size: 40px; line-height: 1.3; }
+      @media (max-width: 767px) {
+        .cds-search-heading { font-size: 32px; }
+      }
+    }
+  } @else {
+    // Keep the page H1 aligned with the responsive Large display red tag.
+    &[data-page-title] {
+      .cds-search-row {
+        position: relative;
+        padding-left: var(--cds-red-tag-indent);
+        &::before {
+          position: absolute;
+          left: 0;
+          top: var(--cds-red-tag-top);
+          transform: none;
+          bottom: var(--cds-red-tag-bottom);
+          height: auto;
+          width: var(--cds-red-tag-width);
+        }
+      }
+      .cds-search-heading {
+        font-size: var(--cds-red-tag-size);
+        line-height: var(--cds-red-tag-leading);
+      }
+      form { margin-top: var(--cds-red-tag-after); }
+    }
+  }
+
+  form {
+    position: relative;
+    margin: 32px 0 0;
+    color: inherit;
+  }
+  form input[type=text] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    transition: none;
+    padding: 11px 39px 11px 7px;
+    border: 1px solid var(--search-field);
+    border-radius: 4px;
+    background: var(--search-field);
+    color: inherit;
+    font: 400 16px/24px "MarrSans", "Marr Sans", sans-serif;
+    &::placeholder { color: var(--cds-mapped-text-placeholder, #808080); opacity: 1; }
+    &:focus {
+      border-color: var(--search-focus);
+      @media (forced-colors: none) { outline: none; box-shadow: none; }
+    }
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    &:hover { opacity: .75; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  }
+  form button {
+    position: absolute;
+    inset: 12px 8px auto auto;
+  }
+}
+.dark .cds-search-panel { --search-focus: var(--cds-mapped-border-field-focus, #808080); }

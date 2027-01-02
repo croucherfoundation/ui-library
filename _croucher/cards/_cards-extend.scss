@@ -1,9 +1,14 @@
+$cds-csw-site: false !default;
 %base-card {
   border-radius: $rounded-5;
   overflow: hidden;
   background-color: $light-gray;
-  width: 100%;
-  min-width: 0;
+  @if $cds-csw-site {
+    max-width: 386px;
+  } @else {
+    width: 100%;
+    min-width: 0;
+  }
   display: block;
   text-decoration: none;
   color: $black;

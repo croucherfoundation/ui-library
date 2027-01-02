@@ -1,172 +1,345 @@
-.breadcrumb-container {
-  @extend %base-container;
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 20px;
-
-  &.p-0 {
-    padding: 0;
-  }
-
-  &.compact {
-    padding: 0;
-    max-width: none;
-    margin: 0;
-    width: auto;
-    column-gap: 20px;
-    align-items: center;
-  }
-
-  &.pblock-7 {
-    padding-block: 7px;
-    padding-inline: 0;
-  }
-
-  .center {
-    width: 100%;
-    max-width: 794px;
-    padding: 0;
-    margin: unset;
-    position: relative;
+$cds-csw-site: false !default;
+@if $cds-csw-site {
+  .breadcrumb-container {
+    @extend %base-container;
     display: flex;
     flex-wrap: wrap;
     column-gap: 20px;
 
-    @include sm {
+    &.p-0 {
+      padding: 0;
+    }
+
+    &.compact {
+      padding: 0;
+      max-width: none;
+      margin: 0;
+      width: auto;
+      column-gap: 20px;
+      align-items: center;
+    }
+
+    &.pblock-7 {
+      padding-block: 7px;
+      padding-inline: 0;
+    }
+
+    .part-of{
+      position: relative;
+    }
+
+
+    .center {
+      width: 100%;
+      max-width: 794px;
+      padding: 0;
+      margin: unset;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
+
+      @include sm {
+        padding: 0;
+        margin: 0 auto;
+      }
+    }
+
+    .left {
+      width: 100%;
       padding: 0;
       margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
+    }
+
+    &.no-horizontal-padding {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    &.pt {
+      padding-top: 20px;
+    }
+
+    &.pb {
+      padding-bottom: 44px;
+    }
+
+    &.pb-img {
+      padding-bottom: 44px;
+    }
+
+    a {
+      position: relative;
+      text-decoration: none;
+      display: none;
+      color: #B2B2B2;
+      font-weight: 400;
+      background: none;
+
+      &:nth-child(2) {
+        display: initial;
+        &::after {
+          content: "";
+        }
+      }
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &.active {
+        color: $black;
+      }
+    }
+
+    @include sm {
+      a, .part-of {
+        display: initial;
+        &:nth-child(2) {
+          &::after {
+            content: "|";
+          }
+        }
+      }
+    }
+
+    a, .part-of {
+      &:last-child {
+        &::after {
+          content: "";
+        }
+      }
+
+      &::after {
+        content: "|";
+        position: absolute;
+        color: #B2B2B2;
+        right: -12px;
+        top: 1px;
+      }
     }
   }
 
-  .left {
+  .breadcrumb-action-row {
+    display: flex;
+    // flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 20px;
+    row-gap: 12px;
     width: 100%;
-    padding: 0;
-    margin: 0 auto;
-    position: relative;
+    min-width: 0;
+    padding: 20px 16px 44px;
+
+    @include sm {
+      flex-wrap: nowrap;
+      max-width: 1298px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px 40px 44px;
+    }
+
+    &.compact {
+      padding: 0;
+      max-width: none;
+      margin: 0;
+      width: 100%;
+    }
+
+    .breadcrumb-container {
+      flex: 1 1 12rem;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0 !important;
+      width: auto;
+    }
+
+    &__actions {
+      flex: 0 1 auto;
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+  }
+} @else {
+  .breadcrumb-container {
+    @extend %base-container;
     display: flex;
     flex-wrap: wrap;
     column-gap: 20px;
-  }
 
-  &.no-horizontal-padding {
-    padding-left: 0;
-    padding-right: 0;
-  }
+    &.p-0 {
+      padding: 0;
+    }
 
-  &.pt {
-    padding-top: 20px;
-  }
+    &.compact {
+      padding: 0;
+      max-width: none;
+      margin: 0;
+      width: auto;
+      column-gap: 20px;
+      align-items: center;
+    }
 
-  &.pb {
-    padding-bottom: 44px;
-  }
+    &.pblock-7 {
+      padding-block: 7px;
+      padding-inline: 0;
+    }
 
-  &.pb-img {
-    padding-bottom: 44px;
-  }
+    .center {
+      width: 100%;
+      max-width: 794px;
+      padding: 0;
+      margin: unset;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
 
-  color: var(--cds-text-subtle-link);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
+      @include sm {
+        padding: 0;
+        margin: 0 auto;
+      }
+    }
 
-  // On small screens let the phrase wrap naturally with the preceding ancestor.
-  @media (max-width: 639px) {
-    &:has(> :is(.part-of, .breadcrumb-part-of)) {
-      display: block;
-      > :is(a, .part-of, .breadcrumb-part-of) { display: inline; }
-      > :is(a, .part-of, .breadcrumb-part-of):has(+ :is(a, .part-of, .breadcrumb-part-of))::after {
-        position: static;
-        margin-inline: 8px;
+    .left {
+      width: 100%;
+      padding: 0;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
+    }
+
+    &.no-horizontal-padding {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    &.pt {
+      padding-top: 20px;
+    }
+
+    &.pb {
+      padding-bottom: 44px;
+    }
+
+    &.pb-img {
+      padding-bottom: 44px;
+    }
+
+    color: var(--cds-text-subtle-link);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    // On small screens let the phrase wrap naturally with the preceding ancestor.
+    @media (max-width: 639px) {
+      &:has(> :is(.part-of, .breadcrumb-part-of)) {
+        display: block;
+        > :is(a, .part-of, .breadcrumb-part-of) { display: inline; }
+        > :is(a, .part-of, .breadcrumb-part-of):has(+ :is(a, .part-of, .breadcrumb-part-of))::after {
+          position: static;
+          margin-inline: 8px;
+        }
+      }
+    }
+
+    a {
+      color: var(--cds-text-subtle-link);
+      font-weight: 400;
+      text-decoration: none;
+      background: none;
+
+      &:hover { text-decoration: underline; }
+    }
+
+    // Only trail items own dividers. Nested links, menu entries and action slots do not.
+    &,
+    .center,
+    .left {
+      > :is(a, .part-of, .breadcrumb-part-of, .breadcrumb-ellipsis) {
+        position: relative;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        &:has(+ :is(a, .part-of, .breadcrumb-part-of, .breadcrumb-ellipsis))::after {
+          content: "|";
+          position: absolute;
+          color: var(--cds-icon-subtle-link);
+          font-weight: 400;
+          right: -12px;
+          top: 0;
+        }
       }
     }
   }
 
-  a {
+  // Keep the relationship label regular. The linked name carries the emphasis.
+  .cds-part-of,
+  .breadcrumb-container .part-of,
+  .breadcrumb-part-of {
     color: var(--cds-text-subtle-link);
     font-weight: 400;
-    text-decoration: none;
-    background: none;
 
-    &:hover { text-decoration: underline; }
-  }
-
-  // Only trail items own dividers. Nested links, menu entries and action slots do not.
-  &,
-  .center,
-  .left {
-    > :is(a, .part-of, .breadcrumb-part-of, .breadcrumb-ellipsis) {
-      position: relative;
-      min-width: 0;
-      overflow-wrap: anywhere;
-      &:has(+ :is(a, .part-of, .breadcrumb-part-of, .breadcrumb-ellipsis))::after {
-        content: "|";
-        position: absolute;
-        color: var(--cds-icon-subtle-link);
-        font-weight: 400;
-        right: -12px;
-        top: 0;
-      }
+    a, .cds-part-of-name {
+      color: inherit;
+      font-weight: 600;
     }
   }
-}
 
-// Keep the relationship label regular. The linked name carries the emphasis.
-.cds-part-of,
-.breadcrumb-container .part-of,
-.breadcrumb-part-of {
-  color: var(--cds-text-subtle-link);
-  font-weight: 400;
-
-  a, .cds-part-of-name {
-    color: inherit;
-    font-weight: 600;
-  }
-}
-
-.breadcrumb-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 20px;
-  row-gap: 12px;
-  width: 100%;
-  min-width: 0;
-  padding: 20px 16px 44px;
-
-  @include sm {
-    flex-wrap: nowrap;
-    max-width: 1298px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 20px 40px 44px;
-  }
-
-  &.compact {
-    padding: 0;
-    max-width: none;
-    margin: 0;
-    width: 100%;
-  }
-
-  .breadcrumb-container {
-    flex: 1 1 12rem;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-    padding: 0 !important;
-    width: auto;
-  }
-
-  &__actions {
-    flex: 0 1 auto;
-    margin-left: auto;
+  .breadcrumb-action-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
+    justify-content: space-between;
+    column-gap: 20px;
+    row-gap: 12px;
+    width: 100%;
     min-width: 0;
+    padding: 20px 16px 44px;
+
+    @include sm {
+      flex-wrap: nowrap;
+      max-width: 1298px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px 40px 44px;
+    }
+
+    &.compact {
+      padding: 0;
+      max-width: none;
+      margin: 0;
+      width: 100%;
+    }
+
+    .breadcrumb-container {
+      flex: 1 1 12rem;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0 !important;
+      width: auto;
+    }
+
+    &__actions {
+      flex: 0 1 auto;
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
   }
 }

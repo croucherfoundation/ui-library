@@ -1,3 +1,4 @@
+$cds-csw-site: false !default;
 @import "./cards-extend";
 
 .default_card {
@@ -93,7 +94,7 @@
       transform: translateY(-100%);
       left: 0;
       padding: 6px 5px 2px 5px;
-      background-color: $croucher-red;
+      background-color: $cds-site-accent;
       color: $white;
       font-size: 16px;
       font-weight: 600;
@@ -102,7 +103,11 @@
       &.csw_badge {
         background-color: $csw-teal;
         .dark & {
-          background-color: #F6E36C;
+          @if $cds-csw-site {
+            background-color: $cds-csw-primrose;
+          } @else {
+            background-color: #F6E36C;
+          }
           color: $color-black;
         }
       }
@@ -180,7 +185,11 @@
           height: 39px;
           .dark & {
             path, circle {
-              fill: #F6E36C !important;
+              @if $cds-csw-site {
+                fill: $cds-csw-primrose !important;
+              } @else {
+                fill: #F6E36C !important;
+              }
             }
           }
         }
@@ -207,7 +216,11 @@
       background: $csw-public-red;
       .dark & {
         background: var(--card-hover-bg, $csw-magenta);
-        color: $black;
+        @if $cds-csw-site {
+          color: var(--card-hover-ink, $black);
+        } @else {
+          color: $black;
+        }
       }
       color: $white;
       .card_item {
@@ -216,13 +229,21 @@
         .text {
           color: $white;
           .dark & {
-            color: $black;
+            @if $cds-csw-site {
+              color: var(--card-hover-ink, $black);
+            } @else {
+              color: $black;
+            }
           }
 
           * {
             color: $white;
             .dark & {
-              color: $black;
+              @if $cds-csw-site {
+                color: var(--card-hover-ink, $black);
+              } @else {
+                color: $black;
+              }
             }
           }
         }
@@ -230,14 +251,22 @@
           svg {
             filter: brightness(0) invert(1);
             .dark & {
-              filter: brightness(0);
+              @if $cds-csw-site {
+                filter: brightness(0) #{"invert(var(--card-hover-invert, 0))"};
+              } @else {
+                filter: brightness(0);
+              }
             }
 
             path,
             circle {
               fill: $white;
               .dark & {
-                fill: $black;
+                @if $cds-csw-site {
+                  fill: var(--card-hover-ink, $black);
+                } @else {
+                  fill: $black;
+                }
               }
             }
           }
@@ -257,7 +286,11 @@
       &.csw_title {
         color: white;
         .dark & {
-          color: $black;
+          @if $cds-csw-site {
+            color: var(--card-hover-ink, $black);
+          } @else {
+            color: $black;
+          }
           // background-size: 100% 2px; animation underline on dark mode
           background-size: 0% 2px;
         }
@@ -304,7 +337,11 @@
       }
       
       .story_tag {
-        color: #F6E36C;
+        @if $cds-csw-site {
+          color: $cds-csw-primrose;
+        } @else {
+          color: #F6E36C;
+        }
       }
 
       &:not(.c-heading-card):hover {
@@ -320,7 +357,11 @@
           }
         }
         .story_tag {
-           color: #F6E36C;
+           @if $cds-csw-site {
+             color: $cds-csw-primrose;
+           } @else {
+             color: #F6E36C;
+           }
         }
       }
     }

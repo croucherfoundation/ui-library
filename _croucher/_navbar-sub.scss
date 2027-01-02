@@ -15,7 +15,11 @@
       text-decoration: none;
       cursor: pointer;
 
-      &:hover {
+      &:hover,
+      &:focus-visible,
+      &.active,
+      &[aria-current="page"],
+      &[aria-current="location"] {
         text-decoration: underline;
       }
     }
@@ -80,8 +84,8 @@
 
     &:hover {
       color: $white;
-      background-color: $croucher-red;
-      border-color: $croucher-red;
+      background-color: $cds-site-accent;
+      border-color: $cds-site-accent;
     }
   }
 }

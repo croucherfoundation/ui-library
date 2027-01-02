@@ -1,0 +1,39 @@
+{
+  "csw": {
+    "primrose": "primrose/dark",
+    "amber": "amber/500",
+    "terracotta": "terracotta/dark",
+    "red": "croucher-red/dark",
+    "magenta": "csw-magenta/500",
+    "violet": "violet/500",
+    "cobalt": "cobalt/500",
+    "periwinkle": "periwinkle/500",
+    "teal": "teal/dark",
+    "green": "leaf-green/500",
+    "chartreuse": "chartreuse/dark"
+  },
+  "light": {
+    "accent/01-croucher-red": "croucher-red/light",
+    "accent/02-amber": "amber/500",
+    "accent/03-cobalt": "cobalt/500",
+    "accent/04-leaf-green": "leaf-green/500",
+    "accent/05-terracotta": "terracotta/500",
+    "accent/06-violet": "violet/500",
+    "accent/07-teal": "teal/500",
+    "accent/08-chartreuse": "chartreuse/500",
+    "accent/09-magenta": "magenta/light",
+    "accent/10-primrose": "primrose/500"
+  },
+  "dark": {
+    "accent/01-croucher-red": "croucher-red/dark",
+    "accent/02-amber": "amber/500",
+    "accent/03-cobalt": "cobalt/500",
+    "accent/04-leaf-green": "leaf-green/500",
+    "accent/05-terracotta": "terracotta/dark",
+    "accent/06-violet": "violet/500",
+    "accent/07-teal": "teal/dark",
+    "accent/08-chartreuse": "chartreuse/dark",
+    "accent/09-magenta": "magenta/dark",
+    "accent/10-primrose": "primrose/dark"
+  }
+}

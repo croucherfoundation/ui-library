@@ -1,0 +1,12 @@
+@import "./colours";
+
+$cds-csw-site: false !default;
+$croucher-red: $cds-croucher-red-light;
+
+// Keep explicit red treatments separate from the site's primary accent.
+$cds-red-ink: var(--cds-croucher-red, #{$cds-croucher-red-light});
+$cds-site-accent: $cds-red-ink;
+@if $cds-csw-site {
+  $cds-red-ink: $cds-csw-red;
+  $cds-site-accent: $cds-csw-magenta;
+}

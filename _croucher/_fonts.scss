@@ -1,6 +1,6 @@
 $color-black: #000;
 $font-black: $color-black;
-$croucher-red: #EE3A43;
+@import "../palette/brand";
 $font-gray-hover: #7e827a;
 
 @font-face {
@@ -256,7 +256,7 @@ $typo: (
   &::before {
     content: "";
     position: absolute;
-    background-color: $croucher-red;
+    background-color: $cds-site-accent;
   }
 
   @media (min-width: 0px) {
@@ -298,7 +298,7 @@ $typo: (
   &::before {
     content: "";
     position: absolute;
-    background-color: $croucher-red;
+    background-color: $cds-site-accent;
   }
 
   @media (min-width: 0px) {

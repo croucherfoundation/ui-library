@@ -4,7 +4,14 @@
   "private": true,
   "main": "main.scss",
   "scripts": {
+    "test": "node scripts/build-palette.cjs --check && node --test tests/brand-colours.test.cjs",
+    "build:palette": "node scripts/build-palette.cjs",
+    "check:palette": "node scripts/build-palette.cjs --check",
     "build:links": "node scripts/build-content-links.cjs",
     "check:links": "node scripts/build-content-links.cjs --check"
+  },
+  "devDependencies": {
+    "postcss": "8.5.28",
+    "sass": "1.69.2"
   }
 }

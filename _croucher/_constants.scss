@@ -1,9 +1,12 @@
+$cds-csw-site: false !default;
+@import "../palette/brand";
 $container-max-width-lg: 1218px;
 
 // colors
 $color-black: #000000;
-$croucher-red: #ee3a43;
-$csw-magenta: #E14CA3;
+// Static Sass colour for legacy consumers. Keep in sync with the light token.
+$croucher-red: #EF3E42;
+$csw-magenta: $cds-csw-magenta;
 $croucher-dark: $color-black;
 $black: $color-black;
 $white: #ffffff;
@@ -11,6 +14,7 @@ $light-gray: #f3f3f0;
 $light-gray1: #a4a5a9;
 $csw-public-red: #D7205F;
 $csw-teal: #5FC1C7;
+@if $cds-csw-site { $csw-teal: $cds-csw-teal; }
 $sef-blue: #2B91C9;
 $sef-green: #73B87A;
 $blue: #00afdb;

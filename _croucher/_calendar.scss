@@ -1,25 +1,27 @@
+@import "../palette/brand";
 /* ========== Toolbar Styles ========== */
-.calendar_all_day_row {
-  display: grid;
-  grid-template-columns: 60px repeat(var(--day-count), minmax(0, 1fr));
-  border-bottom: 1px solid #ccc;
-  gap: 4px;
-  padding: 8px 0;
-  font-size: 0.9em;
+@if not $cds-csw-site {
+  .calendar_all_day_row {
+    display: grid;
+    grid-template-columns: 60px repeat(var(--day-count), minmax(0, 1fr));
+    border-bottom: 1px solid #ccc;
+    gap: 4px;
+    padding: 8px 0;
+    font-size: 0.9em;
 
-  .calendar_all_day_cell {
-    min-width: 0;
-  }
+    .calendar_all_day_cell {
+      min-width: 0;
+    }
 
-  .calendar_all_day_event {
-    display: block;
-    padding: 4px;
-    margin-bottom: 4px;
-    background: #f0f0f0;
-    overflow-wrap: anywhere;
+    .calendar_all_day_event {
+      display: block;
+      padding: 4px;
+      margin-bottom: 4px;
+      background: #f0f0f0;
+      overflow-wrap: anywhere;
+    }
   }
 }
-
 .calendar_spacer {
   margin-bottom: 60px;
 }
@@ -249,7 +251,7 @@
   }
 
   .month_event {
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
     padding: 3px 5px;
     border-radius: 5px;
@@ -354,7 +356,7 @@
   }
 
   .week_day_number.today {
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
   }
 
@@ -427,7 +429,7 @@
     position: absolute;
     height: 24px;
     line-height: 18px;
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
     padding: 3px 8px;
     font-size: 14px;
@@ -492,7 +494,7 @@
     cursor: pointer;
     font-size: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     height: 27px;
     display: flex;
     align-items: center;
@@ -555,7 +557,7 @@
   }
 
   .day_day_number.today {
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
   }
 
@@ -594,7 +596,7 @@
     cursor: pointer;
     font-size: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     height: 27px;
     display: flex;
     align-items: center;
@@ -632,7 +634,7 @@
     font-size: 1em;
     margin-bottom: 13px;
     padding-left: 15px;
-    color: #ee3a43;
+    color: $cds-site-accent;
     font-weight: normal;
   }
 
@@ -879,53 +881,55 @@
     }
   }
 }
+@if not $cds-csw-site {
 
-// Native links and buttons retain the grid's dimensions and event colours.
-.calendar_container {
-  button:is(.more_events, .week_more_events, .day_more_events, .year_day_cell) {
-    appearance: none;
-    border: 0;
-    margin: 0;
-    font-family: inherit;
-    background: transparent;
-    text-align: left;
-  }
-  button.year_day_cell.has_events {
-    background: #f0f0f0;
-    color: inherit;
-    text-align: center;
-    box-sizing: content-box;
-    &:hover { background: #e0e0e0; }
-  }
-  a:is(.month_event, .week_event, .week_event_spanning, .day_event) {
-    color: white;
-    text-decoration: none;
-    &:hover, &:focus-visible { opacity: 1; }
-    @media (hover: hover) and (pointer: fine) {
-      &:hover { text-decoration: underline; }
+  // Native links and buttons retain the grid's dimensions and event colours.
+  .calendar_container {
+    button:is(.more_events, .week_more_events, .day_more_events, .year_day_cell) {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      font-family: inherit;
+      background: transparent;
+      text-align: left;
     }
-    &:focus-visible { text-decoration: underline; }
-  }
-  a.calendar_all_day_event { color: #171717; }
-  #calendar_view :is(a, button):focus-visible, .dialog_panel button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-    z-index: 5;
-  }
-  #calendar_view a[data-event-id]:focus-visible {
-    outline-color: #111;
-    outline-offset: 0;
-    box-shadow: inset 0 0 0 2px white;
-  }
-  .dialog_panel .event_list li[data-event-id] {
-    padding: 0;
-    > a {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      padding: 0.5rem;
-      gap: 12px;
-      box-sizing: border-box;
+    button.year_day_cell.has_events {
+      background: #f0f0f0;
+      color: inherit;
+      text-align: center;
+      box-sizing: content-box;
+      &:hover { background: #e0e0e0; }
+    }
+    a:is(.month_event, .week_event, .week_event_spanning, .day_event) {
+      color: white;
+      text-decoration: none;
+      &:hover, &:focus-visible { opacity: 1; }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover { text-decoration: underline; }
+      }
+      &:focus-visible { text-decoration: underline; }
+    }
+    a.calendar_all_day_event { color: #171717; }
+    #calendar_view :is(a, button):focus-visible, .dialog_panel button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      z-index: 5;
+    }
+    #calendar_view a[data-event-id]:focus-visible {
+      outline-color: #111;
+      outline-offset: 0;
+      box-shadow: inset 0 0 0 2px white;
+    }
+    .dialog_panel .event_list li[data-event-id] {
+      padding: 0;
+      > a {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        padding: 0.5rem;
+        gap: 12px;
+        box-sizing: border-box;
+      }
     }
   }
 }
