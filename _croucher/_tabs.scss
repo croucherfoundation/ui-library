@@ -1,4 +1,3 @@
-$croucher-red: #EE3A43;
 $border-gray: #E8E8E8;
 $text-color: $color-black;
 
@@ -179,7 +178,7 @@ $status-current-color: #856404;
     }
 
     &.active {
-      border-bottom: 3px solid $croucher-red;
+      border-bottom: 3px solid $cds-site-accent;
       .text-visible { 
         font-weight: 600;
         font-size: inherit;

@@ -1,5 +1,5 @@
 $cds-csw-site: false !default;
-@import "./palette/colours";
+@import "./palette/brand";
 // CSW
 $csw-public-red: #D7205F;
 $csw-magenta: $cds-csw-magenta;
@@ -9,7 +9,6 @@ $csw-teal: #5FC1C7;
 
 
 // CSC
-$croucher-red: #EE3A43;
 $info-color: #549dc4;
 $success-color: #0ebe78;
 $gray-color: #d3d3d3;

@@ -1,4 +1,9 @@
 @import "./_croucher/_constants";
+// The nearest appearance container controls Foundation brand accents.
+@if not $cds-csw-site {
+  :root, .light { --cds-croucher-red: #{$cds-croucher-red-light}; }
+  .dark { --cds-croucher-red: #{$cds-croucher-red-dark}; }
+}
 @import "./_croucher/_extends";
 @import "./_croucher/_font_loading";
 

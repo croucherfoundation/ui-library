@@ -32,12 +32,12 @@ $cds-csw-site: false !default;
       }
     }
     &:hover .subscribe-button .subscribe-btn {
-      border-color: $croucher-red;
-      color: $croucher-red !important;
+      border-color: $cds-site-accent;
+      color: $cds-site-accent !important;
       background-color: $white !important;
     }
     &:hover {
-      background-color: $croucher-red;
+      background-color: $cds-site-accent;
     }
   } @else {
     &:where(:not(.subscribe-box--outlined)) {
@@ -53,12 +53,12 @@ $cds-csw-site: false !default;
         }
       }
       &:hover .subscribe-button .subscribe-btn {
-        border-color: $croucher-red;
-        color: $croucher-red !important;
+        border-color: $cds-site-accent;
+        color: $cds-site-accent !important;
         background-color: $white !important;
       }
       &:hover {
-        background-color: $croucher-red;
+        background-color: $cds-site-accent;
       }
     }
   }

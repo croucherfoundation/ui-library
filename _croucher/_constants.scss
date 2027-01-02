@@ -1,10 +1,11 @@
 $cds-csw-site: false !default;
-@import "../palette/colours";
+@import "../palette/brand";
 $container-max-width-lg: 1218px;
 
 // colors
 $color-black: #000000;
-$croucher-red: #ee3a43;
+// Static Sass colour for legacy consumers. Keep in sync with the light token.
+$croucher-red: #EF3E42;
 $csw-magenta: $cds-csw-magenta;
 $croucher-dark: $color-black;
 $black: $color-black;

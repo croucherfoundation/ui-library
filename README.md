@@ -73,3 +73,14 @@ This is the main css library for croucher org websites. It supports the whole st
 ## Universal modal
 
 See the [universal modal standard](docs/universal-modal.md) for scrolling, close controls, actions and release verification.
+
+## Brand colour regression tests
+
+In a standalone library checkout, install the development dependencies and run
+`npm test` with Node 22 or newer. This checks the generated palette and compiles
+the Foundation and Science Week styles in the same import order as the sites.
+
+Use `$cds-site-accent` for shared brand accents. Foundation follows the nearest
+`.light` or `.dark` container and defaults to light. Science Week uses magenta.
+Use `$cds-red-ink` for an explicitly red control and `$croucher-red` for the
+fixed seal colour. Keep error and status treatments separate.

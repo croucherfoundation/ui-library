@@ -51,7 +51,7 @@ $cds-csw-site: false !default;
               display: inline-block;
               @if not $cds-csw-site { white-space: nowrap; }
               text-decoration: none;
-              color: $croucher-red;
+              color: $cds-site-accent;
               letter-spacing: 0.01em;
               font-weight: 700;
               font-size: 16px;
@@ -261,7 +261,7 @@ $cds-csw-site: false !default;
           &:nth-last-child(2) a {
             color: $font-black;
             &:hover {
-              color: $croucher-red;
+              color: $cds-site-accent;
             }
           }
           a {
@@ -269,7 +269,7 @@ $cds-csw-site: false !default;
             display: block;
             padding: 12px 24px;
             text-decoration: none;
-            color: $croucher-red;
+            color: $cds-site-accent;
             letter-spacing: 0.01em;
             font-weight: 700;
             font-size: 22px;
@@ -373,7 +373,7 @@ $cds-csw-site: false !default;
             display: flex; /* flex */
             gap: 3.5px; 
             &:hover {
-              color: $croucher-red;
+              color: $cds-site-accent;
             }
             a{
               font-weight: inherit;
@@ -606,7 +606,7 @@ $cds-csw-site: false !default;
       font-weight: 600;
       font-size: 16px;
       line-height: 24px;
-      &, &.active { color: #ef3e42; }
+      &, &.active { color: $cds-site-accent; }
 
       &:hover {
         filter: none;

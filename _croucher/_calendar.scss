@@ -1,4 +1,4 @@
-$cds-csw-site: false !default;
+@import "../palette/brand";
 /* ========== Toolbar Styles ========== */
 @if not $cds-csw-site {
   .calendar_all_day_row {
@@ -251,7 +251,7 @@ $cds-csw-site: false !default;
   }
 
   .month_event {
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
     padding: 3px 5px;
     border-radius: 5px;
@@ -356,7 +356,7 @@ $cds-csw-site: false !default;
   }
 
   .week_day_number.today {
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
   }
 
@@ -429,7 +429,7 @@ $cds-csw-site: false !default;
     position: absolute;
     height: 24px;
     line-height: 18px;
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
     padding: 3px 8px;
     font-size: 14px;
@@ -494,7 +494,7 @@ $cds-csw-site: false !default;
     cursor: pointer;
     font-size: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     height: 27px;
     display: flex;
     align-items: center;
@@ -557,7 +557,7 @@ $cds-csw-site: false !default;
   }
 
   .day_day_number.today {
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     color: white;
   }
 
@@ -596,7 +596,7 @@ $cds-csw-site: false !default;
     cursor: pointer;
     font-size: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    background-color: #ee3a43;
+    background-color: $cds-site-accent;
     height: 27px;
     display: flex;
     align-items: center;
@@ -634,7 +634,7 @@ $cds-csw-site: false !default;
     font-size: 1em;
     margin-bottom: 13px;
     padding-left: 15px;
-    color: #ee3a43;
+    color: $cds-site-accent;
     font-weight: normal;
   }
 

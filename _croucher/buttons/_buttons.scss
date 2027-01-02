@@ -15,12 +15,12 @@ button.croucher-standard-btn,
   }
 
   &.red {
-    background-color: $croucher-red;
+    background-color: $cds-red-ink;
     color: white;
-    border: 1px solid $croucher-red;
+    border: 1px solid $cds-red-ink;
      &:hover {
       background: $white;
-      color: $croucher-red;
+      color: $cds-red-ink;
       border: 1px solid $white;
     }
   }
@@ -37,9 +37,9 @@ button.croucher-standard-btn,
   }
 
   &.active {
-    background-color: $croucher-red;
+    background-color: $cds-site-accent;
     color: white;
-    border: 1px solid $croucher-red;
+    border: 1px solid $cds-site-accent;
   }
 
   &.sef_save_btn{
@@ -63,7 +63,7 @@ button.croucher-standard-btn,
   }
 
   &:hover {
-    background: $croucher-red;
+    background: $cds-site-accent;
   }
 
   &.inline {
@@ -100,7 +100,7 @@ a.viewall_btn,
   color: $croucher-dark;
 
   &:hover {
-    background: $croucher-red;
+    background: $cds-site-accent;
   }
 
   &.disabled, &.disabled:hover, &.unavailable, &.unavailable:hover {
@@ -119,7 +119,7 @@ a.viewall_btn,
 .view-all-btn {
   background: white;
   &:hover {
-    background: $croucher-red;
+    background: $cds-site-accent;
   }
 }
 
